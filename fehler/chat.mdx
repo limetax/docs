@@ -1,0 +1,61 @@
+---
+title: "Chat mit Ava: DATEV nicht erreichbar, Anhang nicht lesbar, Microsoft nicht verbunden"
+sidebarTitle: "Chat mit Ava"
+description: "Typische Meldungen im Chat und bei den Integrationen und was du jeweils tust."
+---
+
+import Support from '/snippets/support.mdx';
+
+<AccordionGroup>
+  <Accordion title="„DATEV ist derzeit nicht erreichbar“ oder „Ein externer Dienst ist derzeit nicht erreichbar“">
+    **Ursache:** Eine kurze Störung oder hohe Auslastung bei DATEV oder einem anderen Dienst, manchmal auch zu viele Abfragen auf einmal.
+
+    **Lösung:** Die Frage nach ein bis zwei Minuten noch einmal stellen.
+  </Accordion>
+
+  <Accordion title="Die Buchungssuche findet für den laufenden Monat nichts, die Saldenliste zeigt aber Bewegungen">
+    **Ursache:** Die Buchungssuche arbeitet mit einem Stand von der letzten Nacht, die Summen- und Saldenliste kommt live aus DATEV.
+
+    **Lösung:** Für den laufenden Monat Saldenliste oder Kontoblatt abfragen, oder am nächsten Tag erneut suchen.
+  </Accordion>
+
+  <Accordion title="„Dein Postfach ist nicht verbunden“ oder Outlook, Teams und SharePoint stehen auf „Nicht verbunden“">
+    **Ursache:** Du bist nicht mit Microsoft angemeldet, oder deine Microsoft-Anmeldung ist abgelaufen.
+
+    **Lösung:** Klicke in der Seitenleiste auf **Microsoft verbinden** oder bei der Integration auf **Verbinden** und melde dich mit deinem geschäftlichen Konto an.
+  </Accordion>
+
+  <Accordion title="„Die Microsoft-Berechtigung ist für deine Kanzlei nicht freigegeben“">
+    **Ursache:** Euer Microsoft-Administrator hat Ava den Zugriff auf Postfach, Kalender oder Dateien nicht erlaubt.
+
+    **Lösung:** Eine neue Anmeldung hilft hier nicht. Bitte euren Administrator, die Berechtigung für Ava freizugeben.
+  </Accordion>
+
+  <Accordion title="Ein Anhang kann nicht gelesen werden">
+    **Ursache:** Die Datei ist verschoben, gerade in einem anderen Programm geöffnet oder liegt nur online, etwa in OneDrive.
+
+    **Lösung:** Datei schließen, lokal speichern und erneut anhängen.
+  </Accordion>
+
+  <Accordion title="„Anhänge … zusammen zu groß“">
+    **Lösung:** Weniger Dateien auf einmal anhängen oder große PDFs vorher aufteilen.
+  </Accordion>
+
+  <Accordion title="„In dieser Vorgangsmappe darf Ava nichts ablegen“">
+    **Ursache:** In DATEV fehlt dir das Recht **Inhalte bearbeiten** für diese Vorgangsmappe.
+
+    **Lösung:** Recht in DATEV DMS ergänzen lassen oder einen anderen Arbeitsordner wählen.
+  </Accordion>
+
+  <Accordion title="„Der Ablageort ist in DATEV nicht mehr vorhanden“">
+    **Lösung:** Der Ordner wurde in DATEV verschoben oder gelöscht. Wähl den Arbeitsordner neu über **\+ → Arbeitsordner auswählen**.
+  </Accordion>
+
+  <Accordion title="Diktieren funktioniert nicht">
+    **Ursache:** Auf Terminalservern oder in manchen Firmennetzen ist das Mikrofon für den Browser gesperrt.
+
+    **Lösung:** Frag eure IT, ob das Mikrofon für ava.limetax.de freigegeben werden kann.
+  </Accordion>
+</AccordionGroup>
+
+<Support />

@@ -1,0 +1,99 @@
+---
+title: "Beleg lässt sich nicht freigeben, speichern oder öffnen"
+sidebarTitle: "Beleg freigeben"
+description: "Warum die Freigabe gesperrt ist, was bei Kreditor anlegen schiefgehen kann und was du tust, wenn das Belegfenster nicht öffnet."
+---
+
+import Support from '/snippets/support.mdx';
+
+Die Tags in der Spalte **KI-Hinweise** sperren keine Freigabe. Gesperrt ist ein Beleg nur, wenn etwas fehlt, das DATEV zwingend braucht. Was genau, steht in der Belegansicht unter **Freigabe erst möglich, wenn behoben:**.
+
+## Die Freigabe ist gesperrt
+
+<AccordionGroup>
+  <Accordion title="„Belegdatum fehlt“">
+    **Lösung:** Belegdatum unter **Belegdaten** eintragen. Ohne Datum weiß DATEV nicht, in welche Periode die Buchung gehört.
+  </Accordion>
+
+  <Accordion title="„Für das Belegdatum gibt es in DATEV kein Wirtschaftsjahr“">
+    **Ursache:** Das Datum liegt in einem Jahr, das in DATEV nicht angelegt ist, oder es ist ein Tippfehler.
+
+    **Lösung:** Datum prüfen. Stimmt es, das Wirtschaftsjahr in DATEV anlegen und danach **DATEV-Daten aktualisieren**.
+  </Accordion>
+
+  <Accordion title="„Restbetrag ist nicht ausgeglichen“ oder „Die Buchung ist nicht ausgeglichen“">
+    **Lösung:** Der **Restbetrag** unter den Buchungssätzen muss auf 0,00 € stehen. Beträge der Zeilen anpassen oder eine Zeile ergänzen, siehe [Splitbuchungen](/rechnungen/splitbuchungen).
+  </Accordion>
+
+  <Accordion title="„Kein Gegenkonto hinterlegt“ oder das Gegenkonto hat die falsche Stellenzahl">
+    **Lösung:** Im Feld **Gegenkonto (Kreditor)** einen Kreditor wählen oder über **Kreditor anlegen** neu anlegen. Meldet Ava eine falsche Stellenzahl, **DATEV-Daten aktualisieren** und das Konto neu wählen.
+  </Accordion>
+
+  <Accordion title="„Konto … ist ein Personenkonto … bitte ein Sachkonto wählen“">
+    **Lösung:** In der Buchungszeile gehört ein Sachkonto ins Feld **Sachkonto**, kein Kreditor oder Debitor.
+  </Accordion>
+
+  <Accordion title="Belegfeld 1 ist länger als 36 Zeichen">
+    **Lösung:** DATEV nimmt höchstens 36 Zeichen. Kürze die Rechnungsnummer, zum Beispiel um ein Präfix.
+  </Accordion>
+
+  <Accordion title="„USt-IdNr. Lieferant ist ungültig“">
+    **Lösung:** USt-IdNr. gegen den Beleg prüfen und korrigieren oder das Feld leeren, wenn der Lieferant keine hat.
+  </Accordion>
+
+  <Accordion title="„Rechnungsabgrenzungsposten ohne Abrechnungsvorlage“">
+    **Ursache:** Die Zeile ist auf ein RAP-Konto gebucht, aber die Rechnungsabgrenzung ist nicht angelegt.
+
+    **Lösung:** Buchungszeile aufklappen und die **Rechnungsabgrenzung** ausfüllen, siehe [Wiederkehrende Buchungen](/rechnungen/wiederkehrende-buchungen).
+  </Accordion>
+
+  <Accordion title="„Beleg wurde zwischenzeitlich geändert. Bitte neu laden.“">
+    **Ursache:** Jemand anderes hat den Beleg gleichzeitig bearbeitet.
+
+    **Lösung:** Seite neu laden, Änderungen prüfen, dann weitermachen.
+  </Accordion>
+
+  <Accordion title="Bei der Sammelfreigabe wurden nicht alle Belege freigegeben">
+    **Ursache:** Einzelne Belege hatten einen der Gründe oben.
+
+    **Lösung:** Die nicht freigegebenen Belege bleiben ausgewählt und unverändert. Öffne sie einzeln und behebe den angezeigten Grund.
+  </Accordion>
+</AccordionGroup>
+
+## Kreditor lässt sich nicht anlegen
+
+<AccordionGroup>
+  <Accordion title="„Konto … ist in DATEV bereits vergeben“">
+    **Lösung:** Andere Kontonummer wählen oder das Feld **Kontonummer** leer lassen. Dann vergibt DATEV die nächste freie Nummer.
+  </Accordion>
+
+  <Accordion title="„Unter dieser Kurzbezeichnung ist in DATEV bereits ein Konto angelegt“">
+    **Ursache:** Den Kreditor gibt es schon, eventuell unter leicht anderem Namen.
+
+    **Lösung:** Im Feld **Gegenkonto (Kreditor)** nach dem Namen suchen und den bestehenden Kreditor wählen. Gibt es zwei Lieferanten mit ähnlichem Namen, den unterscheidenden Teil an den Anfang des Namens stellen.
+  </Accordion>
+
+  <Accordion title="„Der Mandant kann nicht sein eigener Kreditor sein“">
+    **Ursache:** Die KI hat den Mandanten selbst als Lieferanten erkannt, etwa bei einem Eigenbeleg.
+
+    **Lösung:** Den richtigen Lieferanten vom Beleg nehmen oder den Beleg von Hand kontieren.
+  </Accordion>
+
+  <Accordion title="„Das Wirtschaftsjahr ist in DATEV nicht verfügbar“ oder „DATEV hat die Anlage des Kontos abgelehnt“">
+    **Lösung:** **DATEV-Daten aktualisieren** und erneut versuchen. Bleibt die Meldung, den Kreditor in DATEV anlegen und danach die DATEV-Daten aktualisieren.
+  </Accordion>
+</AccordionGroup>
+
+## Das Belegfenster öffnet nicht
+
+<AccordionGroup>
+  <Accordion title="„Das Belegfenster wurde blockiert“">
+    **Lösung:** Der Browser blockiert Pop-ups. Erlaube Pop-ups für ava.limetax.de, meist über das Symbol rechts in der Adresszeile.
+  </Accordion>
+
+  <Accordion title="„Das Belegfenster antwortet nicht“">
+    **Lösung:** Belegfenster schließen und über **Beleg in eigenem Fenster** neu öffnen. Alternativ **Beleg hier anzeigen** wählen, dann steht das PDF wieder neben der Kontierung.
+  </Accordion>
+</AccordionGroup>
+
+<Support />

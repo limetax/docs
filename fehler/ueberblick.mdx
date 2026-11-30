@@ -1,0 +1,55 @@
+---
+title: "Fehlermeldung in Ava: erste Schritte und wo du die Lösung findest"
+sidebarTitle: "Überblick"
+description: "Was du bei einer Fehlermeldung zuerst tust und welche Seite dein Problem behandelt."
+---
+
+import Support from '/snippets/support.mdx';
+
+Viele Fehlermeldungen in Ava gehen auf zwei Ursachen zurück: Die DATEV-Daten des Mandanten sind veraltet, oder DATEV war kurz nicht erreichbar. Bevor du weitersuchst, probier diese drei Schritte.
+
+<Steps>
+  <Step title="Seite neu laden">
+    Lädt eine Liste nicht oder steht dort **Beleg wurde zwischenzeitlich geändert**, lade die Seite neu. Oft hat eine Kollegin denselben Beleg gerade bearbeitet.
+  </Step>
+  <Step title="DATEV-Daten aktualisieren">
+    Öffne den Mandanten und klicke oben rechts auf **DATEV-Daten aktualisieren**. Ava holt dann Wirtschaftsjahre, Kontenlänge und weitere Stammdaten neu aus DATEV. Das löst die meisten Meldungen mit „Wirtschaftsjahr“, „Sachkontenlänge“ oder „nicht synchronisiert“.
+  </Step>
+  <Step title="Später erneut versuchen">
+    Meldungen wie **DATEV ist derzeit nicht erreichbar**, **Zeitüberschreitung beim DATEV-Import** oder **Die DATEV-Anmeldung ist abgelaufen** sind meist vorübergehend. Warte ein paar Minuten und starte den Vorgang noch einmal.
+  </Step>
+</Steps>
+
+<Warning>
+  **Beachte!** Eine Ausnahme gibt es: Bei Fehlern beim **Übertragen des Buchungsstapels** nicht einfach noch einmal übertragen. Prüf erst in DATEV, was angekommen ist, sonst entstehen Doppelbuchungen. Siehe [Stapel wird nicht übertragen](/fehler/stapel-uebertragen).
+</Warning>
+
+## Wo dein Problem behandelt wird
+
+<Columns cols={2}>
+  <Card title="Anmeldung" icon="right-to-bracket" href="/fehler/anmeldung">
+    Microsoft-Login schlägt fehl, Sitzung abgelaufen, Organisation nicht registriert.
+  </Card>
+
+  <Card title="DATEV-Verbindung und Stammdaten" icon="plug" href="/fehler/datev-verbindung">
+    Mandant nicht verbunden, Wirtschaftsjahr fehlt, kein Zugriff auf den Datenbestand.
+  </Card>
+
+  <Card title="Belegimport" icon="file-arrow-up" href="/fehler/belegimport">
+    Import bricht ab, Belege fehlen, Erkennung fehlgeschlagen, Belege doppelt.
+  </Card>
+
+  <Card title="Beleg freigeben" icon="clipboard-check" href="/fehler/beleg-freigeben">
+    Freigabe gesperrt, Kreditor lässt sich nicht anlegen, Belegfenster öffnet nicht.
+  </Card>
+
+  <Card title="Stapel übertragen" icon="paper-plane" href="/fehler/stapel-uebertragen">
+    Belege nicht übertragbar, DATEV lehnt den Stapel ab, Übertragung nicht bestätigt.
+  </Card>
+
+  <Card title="Chat mit Ava" icon="comments" href="/fehler/chat">
+    DATEV nicht erreichbar, Anhang nicht lesbar, Microsoft-Dienste nicht verbunden.
+  </Card>
+</Columns>
+
+<Support />

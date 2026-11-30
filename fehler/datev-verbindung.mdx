@@ -1,0 +1,63 @@
+---
+title: "DATEV-Verbindung: Mandant nicht verbunden, Wirtschaftsjahr fehlt, kein Zugriff"
+sidebarTitle: "DATEV-Verbindung"
+description: "Meldungen rund um die DATEV-Verbindung des Mandanten und wie du sie meist mit DATEV-Daten aktualisieren behebst."
+---
+
+import Support from '/snippets/support.mdx';
+
+Ava arbeitet mit einer Kopie der DATEV-Stammdaten des Mandanten, etwa Wirtschaftsjahre, Kontenlänge und Kontenrahmen. Ist diese Kopie veraltet oder fehlt ein Wirtschaftsjahr, scheitern Belegerkennung, Kreditor anlegen und die Übertragung des Buchungsstapels mit ähnlichen Meldungen.
+
+Die Lösung ist in den meisten Fällen dieselbe: Öffne den Mandanten und klicke oben rechts auf **DATEV-Daten aktualisieren**.
+
+<AccordionGroup>
+  <Accordion title="„Wirtschaftsjahr … nicht in DATEV vorhanden“ oder „noch nicht aus DATEV synchronisiert“">
+    **Ursache:** Das neue Wirtschaftsjahr ist in DATEV noch nicht angelegt, oder Ava kennt es noch nicht. Typisch zum Jahreswechsel.
+
+    **Lösung:** Leg das Wirtschaftsjahr in DATEV Kanzlei-Rechnungswesen an und klicke danach in Ava auf **DATEV-Daten aktualisieren**.
+  </Accordion>
+
+  <Accordion title="„DATEV führt für dieses Wirtschaftsjahr keine Buchhaltung“">
+    **Ursache:** Das Wirtschaftsjahr existiert in DATEV, aber ohne Finanzbuchführung.
+
+    **Lösung:** In DATEV prüfen, ob für den Mandanten im Jahr eine Buchführung angelegt ist.
+  </Accordion>
+
+  <Accordion title="„Die Sachkontenlänge des Mandanten ist unbekannt“ oder „Die Kontenlänge des Wirtschaftsjahres konnte nicht ermittelt werden“">
+    **Ursache:** Die Stammdaten sind nicht vollständig synchronisiert.
+
+    **Lösung:** **DATEV-Daten aktualisieren**. Wurde die Kontenlänge in DATEV umgestellt, etwa von sechs auf vier Stellen, musst du schon vorkontierte Belege danach neu kontieren.
+  </Accordion>
+
+  <Accordion title="„Die DATEV-Daten konnten nicht vollständig aktualisiert werden“">
+    **Ursache:** DATEV hat während der Aktualisierung nicht vollständig geantwortet.
+
+    **Lösung:** Nach ein paar Minuten erneut klicken.
+  </Accordion>
+
+  <Accordion title="„Dieser Mandant ist nicht mit DATEV verbunden“">
+    **Ursache:** Der Mandant ist in Ava noch nicht oder nicht mehr mit seinem DATEV-Datenbestand verknüpft.
+
+    **Lösung:** Verbinde ihn auf der Mandantenseite unter **DATEV-Verbindung** neu und versuch es dann noch einmal.
+
+    {/* TODO Lora: Wo genau steht „DATEV-Verbindung“ auf der Mandantenseite? In 45000 habe ich den Punkt nicht gesehen. Klickpfad bestätigen. */}
+  </Accordion>
+
+  <Accordion title="„Der DATEV-Zugriff erlaubt keinen Zugriff auf diesen Datenbestand“">
+    **Ursache:** Die Rechte in DATEV reichen nicht für diesen Mandanten.
+
+    **Lösung:** In DATEV die Rechte für den Datenbestand prüfen, insbesondere Rechnungswesen und Belege online. Das macht in der Regel die DATEV-Administration der Kanzlei.
+  </Accordion>
+
+  <Accordion title="„Die DATEV-Beraternummer ist noch nicht verfügbar“">
+    **Lösung:** **DATEV-Daten aktualisieren**, danach den Vorgang wiederholen.
+  </Accordion>
+
+  <Accordion title="„SKR … wird nicht unterstützt“">
+    **Ursache:** Ava verarbeitet ausschließlich Mandanten mit SKR03 oder SKR04.
+
+    **Lösung:** Für Mandanten mit anderem Kontenrahmen bleibt die Buchhaltung in DATEV.
+  </Accordion>
+</AccordionGroup>
+
+<Support />

@@ -98,6 +98,19 @@
           "stammdaten/kostenstellen",
           "stammdaten/tastenkuerzel"
         ]
+      },
+      {
+        "group": "Fehlerbehebung",
+        "icon": "life-ring",
+        "pages": [
+          "fehler/ueberblick",
+          "fehler/anmeldung",
+          "fehler/datev-verbindung",
+          "fehler/belegimport",
+          "fehler/beleg-freigeben",
+          "fehler/stapel-uebertragen",
+          "fehler/chat"
+        ]
       }
     ]
   },
@@ -116,7 +129,7 @@
     "primary": {
       "type": "button",
       "label": "Zur Limetax App",
-      "href": "https://app.limetax.de"
+      "href": "https://ava.limetax.de"
     }
   },
   "contextual": {

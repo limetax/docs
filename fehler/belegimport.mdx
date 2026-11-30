@@ -1,0 +1,87 @@
+---
+title: "Belegimport aus DUO bricht ab oder Belege fehlen"
+sidebarTitle: "Belegimport"
+description: "Was du tust, wenn der Import aus DATEV Unternehmen online fehlschlägt, Belege fehlen, doppelt auftauchen oder nicht erkannt werden."
+---
+
+import Support from '/snippets/support.mdx';
+
+Wie der Import grundsätzlich läuft, steht in [Belegimport aus DATEV Unternehmen online](/belege/duo-import). Hier geht es um die Fälle, in denen er nicht klappt. Den Status des letzten nächtlichen Laufs siehst du unter **Buchhaltung → 1 Belege importieren** im **Importverlauf**.
+
+## Der Import bricht ab
+
+<AccordionGroup>
+  <Accordion title="„Die DATEV-Anmeldung ist abgelaufen“, „Zeitüberschreitung beim DATEV-Import“ oder „Der Belegdownload aus DATEV ist unvollständig“">
+    **Ursache:** DATEV hat nicht rechtzeitig oder nicht vollständig geantwortet.
+
+    **Lösung:** Später erneut auf **Belege importieren → Jetzt aus DUO importieren** klicken.
+  </Accordion>
+
+  <Accordion title="„Der Mandant ist in diesem DATEV-Konto nicht verfügbar“">
+    **Ursache:** Der Mandant nutzt DUO nicht, die Zuordnung stimmt nicht, oder die Rechte fehlen. Bei Mandanten, die auf das neue Belege online umgestellt wurden, kann die Meldung auch bei einer kurzen DATEV-Störung erscheinen.
+
+    **Lösung:** Nutzt der Mandant DUO nicht, schalte den automatischen Import in den Stammdaten aus. Sonst den Import später erneut starten. Kommt die Meldung dauerhaft, die DUO-Rechte des Mandanten in DATEV prüfen.
+  </Accordion>
+
+  <Accordion title="„Der Belegexport aus DATEV ist zu groß“ oder „umfasst zu viele Belege“">
+    **Ursache:** In DUO liegen zu viele offene Belege auf einmal, typisch beim ersten Import eines Mandanten.
+
+    **Lösung:** Wende dich an den Support. Bis dahin kannst du einzelne Monate über **DUO-Export manuell hochladen** importieren, siehe [Belege manuell herunterladen](/belege/manuell-herunterladen).
+  </Accordion>
+
+  <Accordion title="„Für diesen Mandanten ist ein Beleg-Freigabeprozess aktiv“">
+    **Ursache:** In DUO ist für den Mandanten eine Belegfreigabe eingerichtet. Belege mit Freigabe verarbeitet Ava noch nicht automatisch.
+
+    **Lösung:** Diese Belege bucht ihr wie bisher in DATEV.
+  </Accordion>
+
+  <Accordion title="„Letzter nächtlicher Import fehlgeschlagen“ in den Stammdaten">
+    **Lösung:** Nutzt der Mandant DUO nicht, schalte den automatischen Import aus. Sonst den Import einmal von Hand starten und die Meldung dort lesen.
+  </Accordion>
+</AccordionGroup>
+
+## Der Import läuft, aber etwas stimmt nicht
+
+<AccordionGroup>
+  <Accordion title="Es fehlen Belege, die in DUO liegen">
+    **Ursache:** Ava holt nur Belege, die in DUO als **nicht gebucht** geführt werden. Was dort schon als gebucht markiert ist, kommt nicht mit.
+
+    **Lösung:** Prüf den Status in DUO. Fehlen trotzdem Belege, gleich die Anzahl in Ava gegen DUO ab und schick dem Support die Mandantennummer und ein Beispiel.
+  </Accordion>
+
+  <Accordion title="Längst gebuchte Belege tauchen wieder auf">
+    **Ursache:** DUO setzt den Status erst auf gebucht, wenn Kanzlei-Rechnungswesen die Buchungsinformationen zurückgibt.
+
+    **Lösung:** Steht in [Warum längst gebuchte Belege wieder auftauchen](/belege/duo-import#warum-längst-gebuchte-belege-wieder-auftauchen).
+  </Accordion>
+
+  <Accordion title="Ein Beleg ist als Duplikat gesperrt">
+    **Ursache:** Rechnungsnummer, Datum, Betrag und Währung stimmen mit einer anderen Rechnung überein, oft weil Rechnung und Zahlungsbeleg getrennt in DUO liegen.
+
+    **Lösung:** Entscheide, welchen du behältst, und archiviere die Kopie. Siehe [Wenn Rechnung und Zahlungsbeleg doppelt ankommen](/belege/duo-import#wenn-rechnung-und-zahlungsbeleg-doppelt-ankommen).
+  </Accordion>
+
+  <Accordion title="Felder bleiben leer, der Beleg liegt unter Manuell">
+    **Ursache:** Meist fehlen Ava Stammdaten des Mandanten, etwa das Wirtschaftsjahr. Dann scheitert die Erkennung für viele Belege dieses Mandanten auf einmal.
+
+    **Lösung:** Klicke beim Mandanten auf **DATEV-Daten aktualisieren** und starte danach die Belegerkennung erneut.
+
+    {/* TODO Lora: Wo genau sitzt der Button „Belegerkennung erneut starten“? Im Code heißt er so, die Stelle in der Oberfläche habe ich nicht gesehen. */}
+  </Accordion>
+
+  <Accordion title="„Die Datei konnte nicht zuverlässig gelesen werden“">
+    **Ursache:** Die Datei ist beschädigt, unvollständig oder kennwortgeschützt.
+
+    **Lösung:** Prüf die Datei in DUO. Ist sie in Ordnung, starte die Verarbeitung erneut. Sonst den Mandanten um eine neue Datei bitten.
+  </Accordion>
+
+  <Accordion title="Bei einem mehrseitigen Scan kommt nur die erste Seite an">
+    **Lösung:** Prüf in DUO, ob die Seiten als eine Datei vorliegen. Wenn nicht, den Beleg als eine PDF neu bereitstellen. Bleibt es dabei, schick dem Support den Beleg.
+  </Accordion>
+
+  <Accordion title="In einer PDF stecken mehrere Rechnungen">
+    **Lösung:** Der Beleg landet mit dem Tag **Mehrere Belege** unter **Manuell**. Wie du ihn aufteilst, steht in [Beleg aufteilen](/rechnungen/beleg-aufteilen).
+  </Accordion>
+</AccordionGroup>
+
+<Support />

@@ -1,0 +1,61 @@
+---
+title: "Buchungsstapel wird nicht übertragen oder von DATEV abgelehnt"
+sidebarTitle: "Stapel übertragen"
+description: "Was du bei nicht übertragbaren Belegen, abgelehnten Stapeln und unbestätigten Übertragungen tust, ohne Doppelbuchungen zu erzeugen."
+---
+
+import Support from '/snippets/support.mdx';
+
+<Warning>
+  **Beachte!** Nach einer Fehlermeldung beim Übertragen nie sofort noch einmal übertragen. Prüf zuerst in DATEV Kanzlei-Rechnungswesen, welche Buchungen angekommen sind. Ein zweiter Versuch kann sonst Doppelbuchungen erzeugen, die du in DATEV stornieren musst.
+</Warning>
+
+Wie die Übertragung normal läuft, steht in [Buchungsstapel übertragen](/export/stapel-uebertragen).
+
+## Vor dem Übertragen: Belege sind nicht übertragbar
+
+In der Stapelauswertung steht dann **… Belege sind nicht übertragbar und werden übersprungen:** mit einem Grund je Beleg. Die Gründe sind dieselben, die auch die Freigabe sperren: fehlendes Belegdatum, kein Wirtschaftsjahr, Restbetrag nicht ausgeglichen, fehlendes Gegenkonto, unbekannte Sachkontenlänge. Wie du sie behebst, steht in [Beleg lässt sich nicht freigeben](/fehler/beleg-freigeben).
+
+Die übrigen Belege kannst du trotzdem übertragen. Die übersprungenen gehen mit dem nächsten Stapel mit, sobald sie korrigiert sind.
+
+## Nach dem Übertragen: Fehlermeldung
+
+<AccordionGroup>
+  <Accordion title="„DATEV hat die Übertragung nicht bestätigt“">
+    **Ursache:** DATEV hat weder Erfolg noch Fehler zurückgemeldet. Der Stapel kann trotzdem angekommen sein. Das passiert vor allem bei sehr großen Stapeln.
+
+    **Lösung:** In DATEV prüfen, welche Buchungsvorschläge angekommen sind. Nur was fehlt, erneut übertragen.
+  </Accordion>
+
+  <Accordion title="„Stapel teilweise übertragen“">
+    **Ursache:** DATEV hat einzelne Einträge abgelehnt, der Rest ist angekommen.
+
+    **Lösung:** Unter **Nicht übertragene Einträge prüfen** steht DATEVs Begründung je Eintrag. Beleg korrigieren und mit dem nächsten Stapel übertragen. Die schon angekommenen Buchungen nicht erneut senden.
+  </Accordion>
+
+  <Accordion title="„DATEV hat den Stapel abgelehnt“ oder „Stapel nicht übertragen“">
+    **Ursache:** Meist liegt es an der Einrichtung in DATEV, nicht am einzelnen Beleg. Häufige Gründe:
+
+    - **„Es konnte kein eindeutiger Datenpfad ermittelt werden“**: Der Datenpfad des Mandanten ist in DATEV nicht eindeutig festgelegt. Die DATEV-Administration legt ihn in der Datenpfadkonfiguration fest.
+    - Der Datenbestand ist gerade von einer anderen Person geöffnet und gesperrt.
+    - Das Wirtschaftsjahr ist in DATEV noch nicht angelegt.
+
+    **Lösung:** Ursache in DATEV beheben, dann erneut übertragen. Weil nichts angekommen ist, entsteht dabei keine Doppelbuchung.
+  </Accordion>
+
+  <Accordion title="„Unerwarteter Fehler beim Übertragen des Stapels“">
+    **Lösung:** In DATEV prüfen, ob die Buchungen angekommen sind. Wenn nicht, erneut übertragen. Wenn doch, nichts weiter tun.
+  </Accordion>
+
+  <Accordion title="„DATEV-Sitzung konnte nicht gestartet werden“ oder „Vorschau konnte nicht geladen werden“">
+    **Lösung:** Ein paar Minuten warten und die Seite neu laden. Bis dahin wurde nichts übertragen.
+  </Accordion>
+</AccordionGroup>
+
+## Übersprungene Belege in DUO
+
+Belege, die du in Ava überspringst, bekommen in DATEV Unternehmen online kein Buchungskürzel. Markier sie dort von Hand als bearbeitet, sonst holt der nächste Import sie wieder.
+
+{/* TODO Lora: Bei Chris klären, ob die App eine doppelte Übertragung desselben Monats blockiert oder nur warnt (offenes TODO auf der Seite Stapel übertragen). */}
+
+<Support />
