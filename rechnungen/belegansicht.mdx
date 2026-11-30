@@ -14,7 +14,7 @@ Klickst du einen Beleg an, öffnet sich die Detailansicht: links das Belegbild i
 
 Status, Gegenpartei, Betrag und Belegdatum. Dazu der Button **KI fragen** und das X zum Schließen.
 
-Zwischen beiden steht die erkannte **Belegart** als Aufklappmenü. Über **Belegart ändern** stellst du sie auf **Eingangsrechnung**, **Ausgangsrechnung** oder **Kontoauszug** um; die aktuell gesetzte Art ist mit einem Häkchen markiert. Das ist der richtige Griff, wenn ein Beleg im falschen Bereich gelandet ist — ein Kontoauszug, der unter Eingangsrechnung auftaucht, wird nicht archiviert, sondern umgestellt.
+Zwischen beiden steht die erkannte **Belegart** als Aufklappmenü. Über **Belegart ändern** stellst du sie auf **Eingangsrechnung**, **Ausgangsrechnung**, **Kontoauszug** oder **Sonstiges** um; die aktuell gesetzte Art ist mit einem Häkchen markiert. Das ist der richtige Griff, wenn ein Beleg im falschen Bereich gelandet ist — ein Kontoauszug, der unter Eingangsrechnung auftaucht, wird nicht archiviert, sondern umgestellt.
 
 Die Kopfzeile ist für die schnelle Einordnung da: wer, wie viel, wann. Bei einem Beleg, den du in zwei Sekunden erkennst, reicht sie schon, um zu entscheiden, ob es ein Routinefall ist oder einer, bei dem du genauer hinschauen musst.
 
@@ -24,15 +24,17 @@ Hier steht, **warum** der Beleg auf **Manuell** oder **Zur Prüfung** liegt. Jed
 
 Dieselben Tags siehst du verkürzt in der Spalte **KI-Hinweise** der Belegliste. Belege, die vor Einführung der Tags verarbeitet wurden, zeigen hier weiter einen Fließtext.
 
-{/* TODO Screenshot: Drawer, Bereich KI-Analyse mit mehreren Tags (rot, gelb, grau) und ihren Erläuterungen (Testmandant 45000) -> images/rechnungen/belegansicht-ki-analyse-tags.png */}
+<Frame caption="KI-Analyse mit Tags und Erläuterungen">
+  ![Bereich KI-Analyse eines Belegs im Status Manuell mit dem roten Tag Keine Rechnung, gelben Tags wie Pflichtangabe fehlt und Ohne Historie und dem grauen Tag Bewirtung, jeweils mit Erläuterung](/images/rechnungen/belegansicht-ki-analyse-tags.png "Bereich KI-Analyse eines Belegs im Status Manuell mit dem roten Tag Keine Rechnung, gelben Tags wie Pflichtangabe fehlt und Ohne Historie und dem grauen Tag Bewirtung, jeweils mit Erläuterung")
+</Frame>
 
-Unter den Analysepunkten kann ein eigener Hinweisblock mit **Aktions-Button** stehen. Der häufigste ist **Kreditor nicht eindeutig zugeordnet** mit dem Button **\+ Kreditor anlegen** — der Ablauf steht in [Kreditor in DATEV anlegen](/rechnungen/kreditor-anlegen). Ein solcher Block ist kein Text zum Wegklicken, sondern eine Aufgabe.
+Manche Tags sind eine Aufgabe. Der häufigste ist **Partner anlegen**: Der Beleg liegt auf dem Sammelkonto 70000, und neben dem Feld **Gegenkonto (Kreditor)** steht der Button **Kreditor anlegen**. Der Ablauf steht in [Kreditor in DATEV anlegen](/rechnungen/kreditor-anlegen).
 
 Lies das zuerst. Die KI-Analyse ist keine Zusammenfassung des Belegs, sondern eine Begründung für ihren Zweifel. Damit ist sie deine Prüf-Checkliste für genau diesen einen Beleg — und sie erspart dir, alle Felder gleich intensiv zu kontrollieren.
 
 ## 3 · Buchungssätze
 
-BU-Schlüssel, Konto, Betrag und darunter der **Restbetrag**. Über **\+ Buchung hinzufügen** und **\+ Letzte kopieren** legst du weitere Zeilen an, wenn ein Beleg aufgeteilt werden muss.
+BU-Schlüssel, Konto, Betrag und darunter der **Restbetrag**. Über **\+ Buchung hinzufügen** und **\+ Letzte Buchung kopieren** legst du weitere Zeilen an, wenn ein Beleg aufgeteilt werden muss.
 
 Der Restbetrag ist die Kontrollzahl dieses Bereichs: Rechnungsbetrag minus Summe aller Buchungszeilen. Er muss vor der Freigabe auf 0,00 € stehen, sonst geht die Buchung nicht auf.
 

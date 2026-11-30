@@ -8,17 +8,17 @@ Alle Kosten laufen über **Kreditoren im 70000er-Bereich**. Kann die KI den Lief
 
 ## Woran du den Fall erkennst
 
-Unter der KI-Analyse steht der Hinweis **Kreditor nicht eindeutig zugeordnet** mit dem Zusatz, dass die Konfidenz beim Gegenkonto niedrig war und gegebenenfalls das Sammelkonto verwendet wurde. Im Feld **Gegenkonto (Kreditor)** steht dann **70000 · Sammelkonto**. Rechts im Hinweis liegt der Button **\+ Kreditor anlegen**.
+In der KI-Analyse steht der Tag **Partner anlegen** mit der Erläuterung **Sammelkonto 70000**. Im Feld **Gegenkonto (Kreditor)** steht dann **70000 · Sammelkonto**. Rechts neben dem Feld liegt der Button **Kreditor anlegen**.
 
-<Frame caption="Hinweis in der KI-Analyse mit dem Button Kreditor anlegen">
-  ![Screenshot 2026 08 19 102421](/images/Screenshot-2026-08-19-102421.png "Screenshot 2026 08 19 102421")
+<Frame caption="Tag Partner anlegen und der Button Kreditor anlegen am Gegenkonto">
+  ![Beleg mit dem Tag Partner anlegen in der KI-Analyse und dem Gegenkonto 70000 Sammelkonto mit dem Button Kreditor anlegen daneben](/images/rechnungen/kreditor-sammelkonto.png "Beleg mit dem Tag Partner anlegen in der KI-Analyse und dem Gegenkonto 70000 Sammelkonto mit dem Button Kreditor anlegen daneben")
 </Frame>
 
 Warum du das nicht so stehen lässt: Auf dem Sammelkonto gibt es keine Offene-Posten-Verwaltung pro Lieferant. Laufen mehrere Lieferanten auf 70000, ist die OPOS-Liste in DATEV wertlos, der Saldo pro Lieferant nicht mehr ablesbar, und die Zahlung findet beim Matching keinen eindeutigen Gegenpart.
 
 ## Den Kreditor anlegen
 
-Klick auf **\+ Kreditor anlegen**. Es öffnet sich der Dialog **Kreditor in DATEV anlegen** mit drei Feldern.
+Klick auf **Kreditor anlegen**. Es öffnet sich der Dialog **Kreditor in DATEV anlegen**. Name und USt-IdNr. sind aus dem Beleg vorbefüllt.
 
 **Lieferantenname** — der vollständige Name. DATEV kürzt das Kreditorenkürzel auf 15 Zeichen, deshalb gehört der unterscheidende Teil nach vorn. Bei einem kurzen Firmennamen ist das unkritisch; bei „Stadtwerke München Versorgungs GmbH“ entscheidet die Reihenfolge darüber, ob du das Konto später in der Auswahlliste wiedererkennst.
 
@@ -26,8 +26,12 @@ Klick auf **\+ Kreditor anlegen**. Es öffnet sich der Dialog **Kreditor in DATE
 
 **USt-IdNr (optional)** — wenn vorhanden, wird sie im Konto hinterlegt. Bei EU-Lieferanten trag sie ein: An ihr hängen der innergemeinschaftliche Erwerb und die Zusammenfassende Meldung. Bei inländischen Lieferanten kannst du das Feld leer lassen.
 
+**Kontonummer (optional)** — eine Nummer zwischen 70000 und 99999. Lässt du das Feld leer, vergibt DATEV die nächste freie Nummer.
+
+**IBAN und BIC (optional)** — werden als Bankverbindung im Konto hinterlegt, zum Beispiel für den Zahlungsvorschlag.
+
 <Frame caption="Dialog Kreditor in DATEV anlegen">
-  ![Screenshot 2026 08 19 102441](/images/Screenshot-2026-08-19-102441.png "Screenshot 2026 08 19 102441")
+  ![Dialog Kreditor in DATEV anlegen mit Lieferantenname, Rechtsform, Kontonummer, USt-IdNr, IBAN und BIC sowie den Buttons Abbrechen und Kreditor anlegen](/images/rechnungen/kreditor-anlegen-dialog.png "Dialog Kreditor in DATEV anlegen mit Lieferantenname, Rechtsform, Kontonummer, USt-IdNr, IBAN und BIC sowie den Buttons Abbrechen und Kreditor anlegen")
 </Frame>
 
 Klick auf **Kreditor anlegen**. Das Konto entsteht in DATEV und wird im Beleg sofort als Gegenkonto gesetzt — das Sammelkonto verschwindet aus dem Feld.
@@ -35,6 +39,8 @@ Klick auf **Kreditor anlegen**. Das Konto entsteht in DATEV und wird im Beleg so
 ## Weitere offene Belege übernehmen
 
 Danach fragt die App, ob weitere offene Belege desselben Lieferanten aktualisiert werden sollen. **Übernehmen** setzt den neuen Kreditor auf allen offenen Belegen dieses Lieferanten, **Nicht jetzt** nur auf dem Beleg, an dem du gerade arbeitest.
+
+{/* TODO Lora: Dieses Bild zeigt noch das alte Layout. Die Rückfrage erscheint erst nach dem Anlegen eines Kreditors in DATEV, das habe ich nicht ausgelöst. Beim nächsten Anlegen in 45000 neu aufnehmen -> images/rechnungen/kreditor-weitere-belege.png */}
 
 <Frame caption="Rückfrage nach weiteren offenen Belegen">
   ![Screenshot 2026 08 19 102456](/images/Screenshot-2026-08-19-102456.png "Screenshot 2026 08 19 102456")

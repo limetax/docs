@@ -26,7 +26,9 @@ Die Spalte **KI-Hinweise** zeigt bis zu zwei Tags, warum die KI den Beleg nicht 
 
 Die Tags sperren keine Freigabe. Sie zeigen dir nur, worauf du schauen sollst. Solange du keine Spalte sortierst, stehen die Kreditoren mit den meisten Belegen oben und innerhalb einer Gruppe die Belege mit den dringendsten Hinweisen zuerst.
 
-{/* TODO Screenshot: gruppierte Liste im Status Zur Prüfung, eine Gruppe aufgeklappt, Spalte KI-Hinweise mit roten, gelben und grauen Tags und einem +n (Testmandant 45000) -> images/rechnungen/eingangsrechnungen-ki-hinweise.png */}
+<Frame caption="Spalte KI-Hinweise in der gruppierten Belegliste">
+  ![Aufgeklappte Kreditorengruppe mit Tags in der Spalte KI-Hinweise: rot Keine Rechnung, gelb Ohne Historie und Pflichtangabe fehlt, grau Bewirtung, dazu Zähler wie +3](/images/rechnungen/eingangsrechnungen-ki-hinweise.png "Aufgeklappte Kreditorengruppe mit Tags in der Spalte KI-Hinweise: rot Keine Rechnung, gelb Ohne Historie und Pflichtangabe fehlt, grau Bewirtung, dazu Zähler wie +3")
+</Frame>
 
 ## Einen Beleg prüfen
 
@@ -34,8 +36,8 @@ Klick auf eine Zeile, dann öffnet sich die Detailansicht: links das Belegbild, 
 
 Im Bereich **Buchungssätze** prüfst du Sachkonto, BU-Schlüssel, Betrag und gegebenenfalls die Kostenstelle. Der **Restbetrag** unter den Zeilen muss auf 0,00 € stehen. Steht dort noch etwas, geht die Buchung nicht auf. Bei mehreren Kostenarten teilst du sie über [Splitbuchungen](/rechnungen/splitbuchungen) auf.
 
-<Frame>
-  ![Screenshot 2026 08 21 142732](/images/Screenshot-2026-08-21-142732.png "Screenshot 2026 08 21 142732")
+<Frame caption="Aufgeklappte Buchungszeile mit Sachkonto, BU-Schlüssel und Kostenstellen">
+  ![Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum](/images/rechnungen/buchungssatz-aufgeklappt.png "Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum")
 </Frame>
 
 Darunter gleichst du die **Belegdaten** gegen das Belegbild ab. Das **Belegdatum** bestimmt die Periode. Ein falsches Datum verschiebt die Buchung in den falschen Monat und damit in die falsche UStVA. **Belegfeld 1** trägt die Rechnungsnummer des Lieferanten. Fehlt sie, wird die Offene-Posten-Verwaltung in DATEV unbrauchbar und die App erkennt Dubletten schlechter. In **Belegfeld 2** steht das Zahlungsziel, sofern der Mandant dieses Feld nutzt. Siehe [Belegfeld 2 und Leistungsdatum](/export/belegfelder-pro-mandant).
@@ -54,7 +56,9 @@ Passt alles, drücke `Enter` oder klicke auf **Freigeben**. Weitere Tastenkürze
 
 Bei wiederkehrenden Lieferanten musst du nicht jeden Beleg einzeln öffnen. Hak die Checkbox im Gruppenkopf an, dann ist die ganze Kreditorengruppe ausgewählt. Einzelne Zeilen kannst du auch direkt anhaken. Unten erscheint eine Leiste mit Anzahl und Summe, etwa `4 Belege ausgewählt · 561,36 €`. Mit **Freigeben** gibst du alle auf einmal frei, mit dem **✕** verwirfst du die Auswahl.
 
-{/* TODO Screenshot: Kreditorengruppe ausgewählt, Auswahlleiste mit Freigeben (Mustermandant 45000) */}
+<Frame caption="Ausgewählte Kreditorengruppe mit der Auswahlleiste">
+  ![Kreditorengruppe mit angehakten Belegen und der Leiste 5 Belege ausgewählt mit Summe, Button Freigeben und X](/images/rechnungen/sammelfreigabe-auswahl.png "Kreditorengruppe mit angehakten Belegen und der Leiste 5 Belege ausgewählt mit Summe, Button Freigeben und X")
+</Frame>
 
 Nutz das für Gruppen, bei denen Gegenkonto und BU-Schlüssel über alle Belege gleich sind. Der Hover über die Badges reicht dafür meist aus. Sobald eine Zeile ein anderes Konto oder einen Zähler `+1` zeigt, öffne sie einzeln.
 
@@ -76,11 +80,11 @@ Der Beleg ist **unleserlich oder der Sachverhalt unklar**: Status **Manuell**, v
 
 Die **Belegart ist falsch erkannt**, in der Eingangsrechnungsliste liegt eine Ausgangsrechnung oder ein Kontoauszug: In der Kopfzeile über **Belegart ändern** auf die richtige Art umstellen. Nicht archivieren. Der Beleg ist nicht falsch, nur falsch einsortiert, und beim Archivieren fällt er aus dem Prozess.
 
-<Frame>
-  ![Belegart Aendern Callout](/images/belegart-aendern-callout.png "Belegart Aendern Callout")
+<Frame caption="Menü Belegart ändern in der Kopfzeile">
+  ![Kopfzeile eines Belegs mit geöffnetem Menü Belegart ändern: Eingangsrechnung mit Häkchen, Ausgangsrechnung, Kontoauszug und Sonstiges](/images/rechnungen/belegart-aendern.png "Kopfzeile eines Belegs mit geöffnetem Menü Belegart ändern: Eingangsrechnung mit Häkchen, Ausgangsrechnung, Kontoauszug und Sonstiges")
 </Frame>
 
-Der **Kreditor ist nicht eindeutig zugeordnet**, im Gegenkonto steht **70000 · Sammelkonto**: Über **\+ Kreditor anlegen** im Hinweis der KI-Analyse ein eigenes Kreditorenkonto erzeugen. Der Ablauf steht in [Kreditor in DATEV anlegen](/rechnungen/kreditor-anlegen). Nicht auf dem Sammelkonto freigeben. Sonst ist die Offene-Posten-Verwaltung für diesen Lieferanten hin.
+Der **Kreditor ist nicht eindeutig zugeordnet**, im Gegenkonto steht **70000 · Sammelkonto**: Über **Kreditor anlegen** neben dem Gegenkonto ein eigenes Kreditorenkonto erzeugen. Der Ablauf steht in [Kreditor in DATEV anlegen](/rechnungen/kreditor-anlegen). Nicht auf dem Sammelkonto freigeben. Sonst ist die Offene-Posten-Verwaltung für diesen Lieferanten hin.
 
 Die Rechnung betrifft **mehrere Monate**, etwa Jahreslizenz, Versicherung oder Wartungsvertrag: An der Buchungsposition eine **Rechnungsabgrenzung** einrichten statt den vollen Betrag in einen Monat zu buchen. Der Ablauf steht in [Wiederkehrende Buchungen](/rechnungen/wiederkehrende-buchungen).
 
