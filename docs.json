@@ -87,7 +87,8 @@
           "export/stapel-in-datev",
           "export/anlagenzugaenge",
           "export/belegfelder-pro-mandant"
-        ]
+        ],
+        "hidden": true
       },
       {
         "group": "Stammdaten & Kanzlei",
