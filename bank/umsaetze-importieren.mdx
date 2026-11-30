@@ -1,16 +1,18 @@
 ---
 title: "Kartenabrechnungen und Kontoauszüge in Limetax importieren"
 sidebarTitle: "Umsätze importieren"
-description: "Wie du die Umsätze der Datei-Konten in die App bringst — über den QR-Sync oder manuell — und wie du die Vollständigkeit prüfst."
+description: "Wie du die Umsätze der Datei-Konten in die App bringst — über den Import aus DUO oder manuell — und wie du die Vollständigkeit prüfst."
 ---
 
 Wenn die [Finanzkonten](/bank/finanzkonten-anlegen) angelegt sind, geht es um die eigentlichen Umsätze: die monatlichen Kartenabrechnungen, die PayPal-Auszüge, die Kassenberichte. Es gibt zwei Wege, wie sie in Limetax landen, und beide führen ans selbe Ziel — die Umsätze erscheinen in der Transaktionsliste, bereit fürs [Matching](/bank/matching) mit den bereits gebuchten Belegen.
 
 Der Bereich für alles rund um Transaktionen und Bank liegt unter **Buchhaltung → 5 Transaktionen**. Vor dem Matching arbeitest du immer erst die Import-Seite ab, damit du sicher bist, dass die Umsätze vollständig sind.
 
-## Weg 1 — QR-Sync (Standard)
+## Weg 1 — Import aus DUO (Standard)
 
-Wenn du in einem Monatslauf ohnehin den [SmartLogin-Agent](/belege/smartlogin-agent) für die Belege startest, kommen die Kartenabrechnungen mit. Der Agent zieht neben den Belegen auch die im Belegeingang liegenden Abrechnungen (Kartenauszüge als PDF, Moss-Monatsauszüge) und legt sie im Importer unter **Sonstiges** ab. Beim Sync wird jeder Auszug automatisch dem passenden **Finanzkonto** zugeordnet — vorausgesetzt, das Konto ist im Namen erkennbar (Kartennummer, Inhaber).
+Der [Import aus DUO](/belege/duo-import) holt neben den Belegen auch die im Belegeingang liegenden Abrechnungen (Kartenauszüge als PDF, Moss-Monatsauszüge) und legt sie im Importer unter **Sonstiges** ab. Das passiert im nächtlichen Lauf oder wenn du den Import von Hand anstößt. Beim Import wird jeder Auszug automatisch dem passenden **Finanzkonto** zugeordnet — vorausgesetzt, das Konto ist im Namen erkennbar (Kartennummer, Inhaber).
+
+{/* TODO Lora: Geprüft wurde nur, dass der SmartLogin-Agent durch den Import aus DUO ersetzt ist. Ob die Abrechnungen dabei weiter unter Sonstiges landen und dem Finanzkonto zugeordnet werden, bitte in der App bestätigen. */}
 
 <Frame caption="Importer mit dem Bereich Sonstiges">
   ![Importbildschirm mit dem Bereich Sonstiges für Kartenabrechnungen](/images/bank/importer-sonstiges.png)
