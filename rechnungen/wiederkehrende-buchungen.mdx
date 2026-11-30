@@ -8,13 +8,15 @@ Manche Aufwendungen gehören nicht in den Monat, in dem die Rechnung eingeht: ei
 
 Verwaltet wird das unter **Buchhaltung → 4 Wiederkehrende Buchungen**.
 
-<Frame>
-  ![Screenshot 2026 08 19 094008](/images/Screenshot-2026-08-19-094008.png "Screenshot 2026 08 19 094008")
+<Frame caption="Wiederkehrende Buchungen im Reiter Laufend">
+  ![Seite Wiederkehrende Buchungen mit den Reitern Freigabe, Laufend und Abgeschlossen, dem Button Neue Dauerbuchung und zwei laufenden Rechnungsabgrenzungen](/images/rechnungen/wiederkehrende-buchungen-laufend.png "Seite Wiederkehrende Buchungen mit den Reitern Freigabe, Laufend und Abgeschlossen, dem Button Neue Dauerbuchung und zwei laufenden Rechnungsabgrenzungen")
 </Frame>
 
-## Die zwei Reiter
+## Die drei Reiter
 
-**Verwalten** listet alle Dauerbuchungen des Mandanten: **Art**, **Konto**, **Gegenkonto**, **Betrag**, **Turnus**, **Abgrenzungsart**, der verknüpfte **Beleg** und der **Status**. Eine Zeile mit Status **Aktiv** läuft weiter, bis die Seriendauer erreicht ist — sie braucht kein monatliches Zutun von dir.
+**Laufend** listet alle aktiven Dauerbuchungen des Mandanten: **Buchungstext**, **Konto**, **Gegenkonto**, **Betrag**, **Beginn**, **Turnus**, **Ende** und **Art**, etwa **RAP · Linear**. Darunter steht, ob die Serie schon übermittelt ist. Über das Belegsymbol öffnest du den verknüpften Beleg. Eine laufende Serie braucht kein monatliches Zutun von dir, bis die Seriendauer erreicht ist. Fertige Serien findest du unter **Abgeschlossen**.
+
+{/* TODO Lora: Die Spalten haben sich geändert. Bitte prüfen, ob der folgende Absatz zum Turnus noch stimmt (in der Liste steht jetzt etwa „12 × monatlich“ mit eigener Spalte Beginn und Ende). */}
 
 Der Turnus steht dabei als komplette Angabe in einer Spalte, zum Beispiel „30.04.2026 · alle 1 Monat · 12 Läufe“. Damit siehst du auf einen Blick, ab wann die Serie läuft, wie oft und wie lange noch.
 
@@ -24,18 +26,21 @@ Anders als in der Belegliste steht der Filter oben rechts hier auf **Alle Zeitr�
 
 ## Eine Abgrenzung anlegen
 
-Der Weg führt über den Beleg: An der Buchungsposition öffnest du den Abschnitt **Rechnungsabgrenzung**. Alternativ legst du eine Serie direkt unter **Verwalten → + Neue Dauerbuchung** an, wenn kein Beleg dahinter hängt.
+Der Weg führt über den Beleg: An der Buchungsposition öffnest du den Abschnitt **Rechnungsabgrenzung**. Alternativ legst du eine Serie direkt unter **\+ Neue Dauerbuchung** an, wenn kein Beleg dahinter hängt.
 
 Diese Felder füllst du:
 
-- **Fälligkeit** — das Datum des ersten Laufs, zum Beispiel 30.04.2026.
-- **Turnus** — „Am 30. Tag jedes 1. Monats“. Die erste Zahl ist der Tag im Monat, die zweite der Monatsabstand. Für vierteljährlich trägst du hier eine 3 ein.
+- **Startdatum** — das Datum des ersten Laufs, zum Beispiel 30.11.2026.
+- **Am … Tag jedes Monats** — der Tag im Monat, an dem die Rate gebucht wird.
+
+{/* TODO Lora: Im Panel gibt es kein Feld für den Monatsabstand mehr (früher „jedes 1. Monats“). Klären, ob vierteljährliche Raten noch gehen. */}
+
 - **Abgrenzungsart** — **Linear verteilen** verteilt den Betrag gleichmäßig über die Laufzeit. **In Folgejahr verschieben** bucht den Betrag stattdessen komplett in die nächste Periode; das ist der Fall für eine Vorauszahlung, die ausschließlich das kommende Jahr betrifft.
 - **Seriendauer** — entweder **Endet nach** einer Anzahl Ausführungen oder **Endet am** einem festen Datum. Bei einer Jahresrechnung ist „Endet nach 12 Ausführungen“ der Normalfall.
 - **Auflösen auf** — das Aufwands- oder Ertragskonto, auf das die Raten laufen. Ohne dieses Konto weiß die App nicht, wohin aufgelöst wird.
 
 <Frame caption="Panel Rechnungsabgrenzung an der Buchungsposition">
-  ![Screenshot 2026 08 21 173042 1](/images/Screenshot-2026-08-21-173042-1.png "Screenshot 2026 08 21 173042 1")
+  ![Panel Rechnungsabgrenzung mit Startdatum, Tag im Monat, Abgrenzungsart, Seriendauer, Auflösen auf, der Aufteilung 1.500,00 € → 2 × 750,00 € und dem Button Rechnungsabgrenzung aktualisieren](/images/rechnungen/rechnungsabgrenzung-panel.png "Panel Rechnungsabgrenzung mit Startdatum, Tag im Monat, Abgrenzungsart, Seriendauer, Auflösen auf, der Aufteilung 1.500,00 € → 2 × 750,00 € und dem Button Rechnungsabgrenzung aktualisieren")
 </Frame>
 
 ## Die Aufteilung ist deine Kontrollzahl
