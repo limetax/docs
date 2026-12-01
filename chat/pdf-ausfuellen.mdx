@@ -1,0 +1,72 @@
+---
+title: "PDF-Formulare mit Ava ausfüllen und Textstellen durchstreichen"
+sidebarTitle: "PDF ausfüllen"
+description: "So lässt du Ava Formularfelder befüllen, nicht zutreffende Passagen durchstreichen und das fertige PDF im DMS ablegen."
+---
+
+Ava füllt ein PDF aus dem Chat heraus aus und liefert dir ein neues PDF zum Download. Die Originaldatei bleibt unverändert.
+
+## Was Ava im PDF tun kann
+
+- **Formularfelder befüllen:** Textfelder, Checkboxen, Auswahlfelder und Optionsfelder.
+- **Passagen im Fließtext durchstreichen,** auch wenn sie über mehrere Zeilen laufen.
+- **Text neben oder unter eine Beschriftung schreiben,** für PDFs ohne Formularfelder, etwa eine aus Word exportierte Vollständigkeitserklärung.
+
+Streichungen und eingefügter Text liegen fest auf der Seite. Sie bleiben beim Ablegen im DMS und beim Drucken sichtbar. Unterschriften setzt Ava nicht.
+
+## Voraussetzungen
+
+- Das PDF liegt im Chat, entweder hochgeladen oder als Ergebnis eines früheren Schritts.
+- Du weißt, was eingetragen und was gestrichen werden soll. Ava trägt nur ein, was du vorgibst oder was aus dem Kontext hervorgeht.
+
+## PDF ausfüllen
+
+<Steps>
+  <Step title="PDF in den Chat laden">
+    Hänge das PDF an deine Nachricht an.
+
+    {/* TODO Screenshot: Chat mit angehängtem PDF-Formular und der Nachricht, was ausgefüllt werden soll -> images/chat/pdf-ausfuellen-anfrage.png */}
+  </Step>
+
+  <Step title="Felder klären">
+    Schreibe, was eingetragen und was durchgestrichen werden soll. Ist nicht klar, welche Felder das PDF hat, bitte Ava, zuerst die Formularfelder aufzulisten. Dabei entsteht noch keine Datei.
+  </Step>
+
+  <Step title="Ausfüllen lassen">
+    Ava erstellt ein neues PDF. Während der Bearbeitung zeigt der Chat **Fülle PDF aus…**. Lade das Ergebnis herunter.
+  </Step>
+
+  <Step title="Im DMS ablegen">
+    Bitte Ava, das ausgefüllte PDF abzulegen. Sie macht dir dazu einen Ablagevorschlag. Wie das funktioniert, steht unter [Arbeitsordner](/chat/arbeitsordner).
+  </Step>
+</Steps>
+
+<Check>
+  Du hast ein neues PDF mit den Eintragungen und Streichungen. Öffne es und prüfe jede Stelle, bevor du es weitergibst.
+</Check>
+
+## Wenn Ava eine Stelle nicht findet
+
+<AccordionGroup>
+  <Accordion title="Ava meldet, dass eine Textstelle mehrfach vorkommt">
+    **Ursache:** Ava streicht nur, wenn die genannte Passage genau einmal im PDF steht. Sonst würde die Streichung an der falschen Stelle landen.
+
+    **Lösung:** Nenne die Passage länger oder gib die Seite an.
+  </Accordion>
+
+  <Accordion title="Das PDF ist bereits signiert">
+    **Ursache:** Änderungen an einem signierten PDF können die Signatur ungültig machen.
+
+    **Lösung:** Folge dem Hinweis von Ava und prüfe vor dem Ablegen, ob das Ergebnis so verwendbar ist.
+  </Accordion>
+</AccordionGroup>
+
+<Columns cols={2}>
+  <Card title="Arbeitsordner" icon="folder-open" href="/chat/arbeitsordner">
+    Ergebnisse im DMS oder in der Vorgangsmappe ablegen.
+  </Card>
+
+  <Card title="Anwendungsfälle" icon="lightbulb" href="/chat/Anwendungsbeispiele">
+    Ava mit DATEVconnect, Outlook und DMS kombinieren.
+  </Card>
+</Columns>
