@@ -39,11 +39,64 @@ Die DMS-Ablage funktioniert wie bisher, die Suche ist besser geworden. Du durchs
 
 Anders als die Vorgangsmappen gilt die DMS-Ablage **für die ganze Kanzlei**, nicht nur für den gewählten Mandanten.
 
+## Dateien aus der Dateiablage in den Chat übernehmen
+
+Ava liest den Text einer Datei aus SharePoint oder OneDrive, ohne eine Kopie anzulegen. Soll sie mit der Datei selbst arbeiten, übernimmt sie die Datei in den Chat: Sie hängt sie an eine E-Mail an, legt sie im DMS ab oder bearbeitet sie. Der Dateiname bleibt wie in SharePoint, das Original bleibt unverändert.
+
+Ava prüft die Datei wie einen Upload und greift mit deinem eigenen Microsoft-Zugriff darauf zu. Dateien über 20 MB und nicht unterstützte Dateitypen übernimmt Ava nicht. Sie nennt dir dann den Link zum Original.
+
+<Steps>
+  <Step title="Dateiablage wählen">
+    Wähle über **\+ → Arbeitsordner auswählen** die **Dateiablage** und den Ordner.
+  </Step>
+  <Step title="Ava beauftragen">
+    Schreib im Chat, was mit der Datei passieren soll, zum Beispiel: „Hänge die Datei Jahresabschluss 2025.pdf an eine E-Mail an."
+  </Step>
+</Steps>
+
+{/* TODO Screenshot: Chat mit Arbeitsordner Dateiablage, Ava übernimmt eine Datei in den Chat, Datei erscheint unter In diesem Chat -> images/chat/dateiablage-datei-uebernehmen.png */}
+
+<Check>
+  Die Datei erscheint unter **In diesem Chat** und steht allen Datei-Funktionen zur Verfügung.
+</Check>
+
+## Word- und Excel-Dateien im Chat bearbeiten
+
+Ava bearbeitet jede Word-Datei (`.docx`) und jede Excel-Datei dieses Chats, egal ob du sie hochgeladen hast, aus dem DMS oder aus einer E-Mail stammt, aus der Dateiablage übernommen wurde oder Ava sie erstellt hat. Das Ergebnis ist immer eine **neue Datei** im Chat. Die ursprüngliche Datei bleibt unverändert.
+
+**Word:** Ava ersetzt Text und Platzhalter, fügt Absätze und Tabellenzeilen ein und löscht sie. Briefkopf, Kopf- und Fußzeilen und Formatvorlagen bleiben erhalten, neuer Text übernimmt die Formatierung der Stelle, an der er steht. Das Layout selbst ändert Ava nicht.
+
+**Excel:** Ava schreibt Werte in Zellbereiche und fügt Zeilen ein oder löscht sie. Formatierung, Spaltenbreiten, verbundene Zellen und Formeln bleiben erhalten. Formelergebnisse werden neu berechnet.
+
+<Steps>
+  <Step title="Datei in den Chat bringen">
+    Lade die Datei über **\+** hoch oder lass Ava sie aus DMS, E-Mail oder Dateiablage übernehmen.
+  </Step>
+  <Step title="Änderung beschreiben">
+    Schreib im Chat, was sich ändern soll, zum Beispiel: „Ersetze im Gesellschafterbeschluss das Jahr 2024 durch 2025 und trag die neuen Zahlen ein."
+  </Step>
+  <Step title="Ergebnis prüfen">
+    Ava stellt die neue Datei im Chat bereit. Öffne sie und prüfe sie. Danach legst du sie im DMS ab oder hängst sie an eine E-Mail an.
+  </Step>
+</Steps>
+
+{/* TODO Screenshot: Chat mit hochgeladener Word-Datei, Änderungswunsch und der von Ava bereitgestellten neuen Datei -> images/chat/word-datei-bearbeiten.png */}
+
+<AccordionGroup>
+  <Accordion title="Grenzen bei Word-Dateien">
+    Fußnoten, Textfelder und nachverfolgte Änderungen bearbeitet Ava nicht. Alte `.doc`-Dateien werden nicht unterstützt, speichere sie vorher als `.docx`.
+  </Accordion>
+
+  <Accordion title="Grenzen bei Excel-Dateien">
+    Zeilen in der Mitte einfügen oder löschen lehnt Ava ab, wenn dadurch Formeln, verbundene Zellen, benannte Bereiche oder Tabellen verrutschen würden. Anhängen geht immer. Formeln werden beim Einfügen von Zeilen nicht angepasst: Eine Summe über einen festen Bereich umfasst angehängte Zeilen nicht. Diagramme und Pivot-Tabellen bleiben womöglich nicht erhalten. Alte `.xls`-Dateien speichert Ava als `.xlsx`, dabei können Farben, Rahmen und Spaltenbreiten verloren gehen. Sehr große Arbeitsmappen mit mehr als etwa 15.000 Zeilen lehnt Ava ab.
+  </Accordion>
+</AccordionGroup>
+
 ## Was aktuell noch nicht geht
 
 <AccordionGroup>
-  <Accordion title="Excel im Chat bearbeiten und in der Vorgangsmappe zwischenspeichern">
-    Eine bestehende Excel lässt sich im Chat weiterbearbeiten: Du beschreibst die Änderung, der Assistent passt die Datei an und legt den Zwischenstand in der Vorgangsmappe ab. In der Vorschau rechts kannst du dagegen nichts ändern, dafür musst du die Datei herunterladen, lokal bearbeiten und wieder hochladen
+  <Accordion title="Dateien in der Vorschau rechts ändern">
+    In der Vorschau rechts kannst du nichts ändern. Änderungen beschreibst du im Chat, wie unter [Word- und Excel-Dateien im Chat bearbeiten](#word--und-excel-dateien-im-chat-bearbeiten). Willst du selbst in der Datei arbeiten, lädst du sie herunter, bearbeitest sie lokal und lädst sie wieder hoch.
   </Accordion>
 
   <Accordion title="Einzelne Dateien aus dem Arbeitsordner rechts öffnen">
