@@ -36,6 +36,13 @@ Klick auf eine Zeile, dann öffnet sich die Detailansicht: links das Belegbild, 
 
 Im Bereich **Buchungssätze** prüfst du Sachkonto, BU-Schlüssel, Betrag und gegebenenfalls die Kostenstelle. Der **Restbetrag** unter den Zeilen muss auf 0,00 € stehen. Steht dort noch etwas, geht die Buchung nicht auf. Bei mehreren Kostenarten teilst du sie über [Splitbuchungen](/rechnungen/splitbuchungen) auf.
 
+Die App übernimmt den BU-Schlüssel einer Zeile genau so, wie er dort steht, auch wenn Ava die Zeile im Chat geändert hat. Zwei Fälle blockieren die Freigabe mit einem Hinweis in der Zeile:
+
+- **BU-Schlüssel ist in DATEV für diesen Mandanten nicht angelegt.** Wähle einen Schlüssel, den der Mandant in DATEV angelegt hat.
+- **Umsatzsteuer-BU-Schlüssel auf einer Eingangsrechnung.** Wähle einen Vorsteuer-Schlüssel, zum Beispiel `401` für 19 % oder `402` für 7 %. §13b- und Erwerbsschlüssel bleiben auf Eingangsrechnungen zulässig.
+
+{/* TODO Lora: Prüfen, wo genau der Hinweis in der Oberfläche erscheint (Zeile, Banner oder Freigabe-Button) und ob er auf einer Eingangsrechnung wirklich so ausgelöst wird. Aus dem Code habe ich nur die Meldungstexte. */}
+
 <Frame caption="Aufgeklappte Buchungszeile mit Sachkonto, BU-Schlüssel und Kostenstellen">
   ![Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum](/images/rechnungen/buchungssatz-aufgeklappt.png "Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum")
 </Frame>
