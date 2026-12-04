@@ -2,7 +2,7 @@
 title: "Export aus dem Vorsystem in Ava hochladen"
 sidebarTitle: "Vorsysteme"
 description: "Wie du Buchungsstapel und Belegbilder im DATEV-Format aus einem Vorsystem wie sevDesk oder Lexware Office in Ava übernimmst."
-keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "Buchungsdatenservice", "Buchungsstapel", "Belegbilder", "Vorsysteme importieren"]
+keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "DATEV-Export", "manueller Import", "Buchungsstapel", "Belegbilder", "Vorsysteme importieren"]
 ---
 
 {/* TODO Lora: Erst mergen, wenn der Vorsystem-Import für alle Kanzleien freigeschaltet ist (im Code hinter dem Schalter bookkeeping-source-system-import). Ticketnummer von Batu ergänzen. */}
@@ -23,7 +23,7 @@ Der Mandant muss mit DATEV verbunden sein. Prüf das in den **Stammdaten** des M
 
 <Steps>
   <Step title="Export erstellen">
-    Exportiere im Vorsystem den **Buchungsstapel** und die **Belegbilder** im Format **Buchungsdatenservice (BDS)**, nicht Rechnungsdatenservice (RDS). Ein Export pro Monat.
+    Exportiere im Vorsystem den **Buchungsstapel** und die **Belegbilder**. Wähle dabei den Export für den **manuellen Import in DATEV**, auf keinen Fall den **DATEV-Datenservice**. Ein Export pro Monat.
 
     {/* TODO Lora: Sobald live, ergänzen: „Exportiere zusätzlich die Debitoren- und Kreditorenstammdaten.“ */}
   </Step>
@@ -84,6 +84,6 @@ Der Mandant muss mit DATEV verbunden sein. Prüf das in den **Stammdaten** des M
   </Accordion>
 
   <Accordion title="„Die DATEV-Exportdatei konnte nicht gelesen werden“">
-    Prüfen, ob das Format Buchungsdatenservice gewählt war, und den Export neu erstellen.
+    Prüfen, ob im Vorsystem der Export für den manuellen Import in DATEV gewählt war und nicht der DATEV-Datenservice, und den Export neu erstellen.
   </Accordion>
 </AccordionGroup>
