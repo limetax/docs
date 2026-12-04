@@ -29,7 +29,7 @@ Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsy
 
 <Steps>
   <Step title="Export im Vorsystem erstellen">
-    Wie das im jeweiligen System geht, steht in den Anleitungen [weiter unten](#anleitung-für-dein-vorsystem).
+    Such im Vorsystem den **DATEV-Export** und stell ihn ein wie in der Tabelle oben. Lade die Datei auf deinen Rechner herunter.
   </Step>
   <Step title="Belegimport öffnen">
     Öffne beim Mandanten **Buchhaltung → 1 Belege importieren** und klicke oben rechts auf **Belege importieren**.
@@ -42,7 +42,9 @@ Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsy
   <Step title="ZIP-Dateien hochladen">
     Zieh die ZIP-Datei in das Feld, bei zwei Dateien beide auf einmal. Pro Datei sind bis zu 500 MB möglich.
 
-    {/* TODO Lora: Heißt der Button danach weiter „Vorsystem-Export importieren“? */} Klicke auf **Vorsystem-Export importieren**.
+    Klicke auf **Vorsystem-Export importieren**.
+
+    {/* TODO Lora: Heißt der Button nach dem Release weiter „Vorsystem-Export importieren“? */}
   </Step>
   <Step title="Import prüfen">
     Ava liest den Export und legt die Rechnungen an. Was Ava nicht selbst zuordnen kann, steht danach mit Begründung zur manuellen Bearbeitung bereit.
@@ -60,19 +62,7 @@ Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsy
 - **Fremdwährung**: Rechnungen in Fremdwährung kommen mit, umgerechnet zum Kurs aus dem Vorsystem.
 - **Zur manuellen Buchung** bleiben Buchungen, die Ava nicht eindeutig zuordnen kann, etwa reine Sachkontenbuchungen, Buchungen auf zwei Personenkonten, Personenkonten ohne Beleg, Gebühren ohne passende Rechnung oder Skonto zu einer Rechnung, die nicht im Export ist. Bei jeder steht der Grund.
 
-## Anleitung für dein Vorsystem
-
-{/* TODO Lora: Logos liefern (PNG, quadratisch, transparenter Hintergrund) -> images/belege/vorsysteme/sevdesk-logo.png und lexware-office-logo.png. Dann icon="/images/belege/vorsysteme/…-logo.png" setzen. */}
-
-<Columns cols={2}>
-  <Card title="sevDesk" icon="file-export" href="/belege/vorsysteme/sevdesk">
-    DATEV-Export im Format Buchungsdatenservice erstellen.
-  </Card>
-
-  <Card title="Lexware Office" icon="file-export" href="/belege/vorsysteme/lexware-office">
-    Ehemals lexoffice. DATEV-Export im Format Buchungsdatenservice erstellen.
-  </Card>
-</Columns>
+{/* TODO Lora: Später je Vorsystem (sevDesk, Lexware Office …) eine Anleitung mit Screenshots als eigene Seite und hier Kacheln mit Logos (Untergruppe Vorsysteme unter Belege, zugeklappt). */}
 
 ## Wenn der Import nicht klappt
 
