@@ -1,0 +1,42 @@
+---
+title: "DATEV-Export aus sevDesk für Ava erstellen"
+sidebarTitle: "sevDesk"
+description: "So lädst du im sevDesk-Steuerberaterportal Buchungsdaten und Belegbilder als ZIP herunter, um sie in Ava hochzuladen."
+keywords: ["sevDesk", "sevdesk", "Steuerberaterportal", "DATEV-Export", "manueller Datei-Export"]
+---
+
+Den Export erstellst du im Steuerberaterportal von [sevDesk](https://sevdesk.de/). Danach lädst du die ZIP-Datei wie unter [Export aus dem Vorsystem hochladen](/belege/vorsysteme) beschrieben in Ava hoch.
+
+<Steps>
+  <Step title="Export-Konfiguration öffnen">
+    Öffne im Steuerberaterportal den Mandanten, wechsle in den Reiter **Exporte** und klicke auf **Export-Konfiguration**.
+
+    <Frame caption="Reiter Exporte und der Link Export-Konfiguration">
+      ![sevDesk-Steuerberaterportal mit dem Reiter Exporte und dem Link Export-Konfiguration, beide rot markiert](/images/belege/vorsysteme/sevdesk-1-exporte.png "sevDesk-Steuerberaterportal mit dem Reiter Exporte und dem Link Export-Konfiguration, beide rot markiert")
+    </Frame>
+  </Step>
+  <Step title="Export einstellen und speichern">
+    Wähle diese Einstellungen und klicke auf **Speichern und zum Export**:
+
+    - **Exportart:** DATEV Buchungsdaten + Belegbilder
+    - **Übertragungsart:** Manueller Datei-Export (Zip / CSV), auf keinen Fall DATEV Buchungsdatenservice
+    - **Zu exportierende Daten:** Belegbilder angehakt
+
+    Ist die Konfiguration beim Mandanten schon so gespeichert, kannst du diesen Schritt überspringen.
+
+    <Frame caption="Export-Konfiguration für den Import in Ava">
+      ![Export-Konfiguration in sevDesk mit Exportart DATEV Buchungsdaten + Belegbilder, Übertragungsart Manueller Datei-Export, Belegbilder angehakt und dem Button Speichern und zum Export, rot markiert](/images/belege/vorsysteme/sevdesk-2-konfiguration.png "Export-Konfiguration in sevDesk mit Exportart DATEV Buchungsdaten + Belegbilder, Übertragungsart Manueller Datei-Export, Belegbilder angehakt und dem Button Speichern und zum Export, rot markiert")
+    </Frame>
+  </Step>
+  <Step title="Monat wählen und ZIP herunterladen">
+    Prüf den Wirtschaftsjahresbeginn, wähle als Zeitraum **Monat** und den gewünschten Monat. Klicke dann auf **ZIP herunterladen**.
+
+    <Frame caption="Zeitraum Monat wählen und ZIP herunterladen">
+      ![Export in sevDesk mit Zeitraum Monat, ausgewähltem Monat und dem Button ZIP herunterladen, rot markiert](/images/belege/vorsysteme/sevdesk-3-zip-herunterladen.png "Export in sevDesk mit Zeitraum Monat, ausgewähltem Monat und dem Button ZIP herunterladen, rot markiert")
+    </Frame>
+  </Step>
+</Steps>
+
+<Check>
+  Die ZIP-Datei liegt in deinem Download-Ordner. Lade sie in Ava über **Belege importieren → Vorsysteme importieren** hoch.
+</Check>

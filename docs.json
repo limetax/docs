@@ -28,6 +28,16 @@
           "belege/duo-import",
           "belege/smartlogin-agent",
           "belege/manuell-herunterladen",
+          {
+            "group": "Vorsysteme",
+            "icon": "file-export",
+            "root": "belege/vorsysteme",
+            "expanded": false,
+            "pages": [
+              "belege/vorsysteme/sevdesk",
+              "belege/vorsysteme/lexware-office"
+            ]
+          },
           "belege/fehlende-belege-anfordern"
         ]
       },

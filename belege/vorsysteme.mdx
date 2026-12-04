@@ -1,48 +1,75 @@
 ---
-title: "Mandanten mit Vorsystemen: Pleo, Moss, Lexware Office, SevDesk"
+title: "Export aus dem Vorsystem in Ava hochladen"
 sidebarTitle: "Vorsysteme"
-description: "Wie du Mandanten anbindest, die ihre Belege nicht in DUO, sondern in einem Vorsystem verwalten."
-hidden: true
+description: "Wie du Buchungsstapel und Belegbilder im DATEV-Format aus einem Vorsystem wie sevDesk oder Lexware Office in Ava übernimmst."
+keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "DATEV-Export", "manueller Import", "Buchungsstapel", "Belegbilder", "Vorsysteme importieren"]
 ---
 
-Dieser Artikel geht davon aus, dass die Anbindung zwischen Vorsystem und DUO bereits eingerichtet ist — das läuft üblicherweise über den Mandanten selbst oder das Vorsystem-Onboarding, nicht über die Kanzlei. Deine Aufgabe ist zu wissen, wann Belege in DUO ankommen und wann nicht.
+{/* TODO Lora: Erst mergen, wenn der Vorsystem-Import für alle Kanzleien freigeschaltet ist (im Code hinter dem Schalter bookkeeping-source-system-import). Ticketnummer von Batu ergänzen. */}
 
-## Wann welche Belege in DUO landen
+Über **Vorsysteme importieren** bringst du Buchungen und Belegbilder im DATEV-Format aus einer anderen Software nach Ava. Typisch ist ein Mandant, der seine Rechnungen in sevDesk oder Lexware Office erfasst und vorkontiert. Nach dem Import prüfst du die Rechnungen in Ava, gibst sie frei und überträgst sie an DATEV.
 
-Das hängt am Vorsystem. Zwei Muster tauchen praktisch überall auf:
+## Voraussetzung: DATEV-Verbindung
 
-- **Push nach jedem Vorgang.** Sobald ein Beleg im Vorsystem freigegeben ist, geht er automatisch nach DUO. Pleo und Moss arbeiten so — sekundengenau, du siehst neue Belege ohne Verzögerung.
-- **Batch-Export einmal am Tag oder auf Knopfdruck.** Lexware Office und SevDesk exportieren nach DUO nicht immer sofort, sondern in Zeitintervallen oder wenn der Mandant den Export selbst anstößt. Wenn Belege in Limetax fehlen, ist oft nur der Batch-Export noch nicht durch.
+Der Mandant muss mit DATEV verbunden sein. Prüf das in den **Stammdaten** des Mandanten auf der Karte **DATEV-Verbindung**. Steht dort **Nicht verbunden**, klicke auf **Mit DATEV verbinden**.
 
-<Info>
-  Wenn du unsicher bist, prüf zuerst in DUO, ob der Beleg dort liegt. Ist er in DUO, holt ihn Limetax beim nächsten Agent-Lauf. Ist er nicht in DUO, ist er im Vorsystem hängengeblieben — und das musst du mit dem Mandanten klären.
-</Info>
+<Frame caption="DATEV-Verbindung in den Stammdaten des Mandanten">
+  ![Karte DATEV-Verbindung mit dem Status Nicht verbunden und dem Button Mit DATEV verbinden](/images/belege/vorsysteme/datev-verbindung.png "Karte DATEV-Verbindung mit dem Status Nicht verbunden und dem Button Mit DATEV verbinden")
+</Frame>
 
-## Export im Vorsystem anstoßen
+{/* TODO Lora: Ablauf nach dem Klick auf Mit DATEV verbinden in einem Satz ergänzen. */}
 
-{/* TODO: Konkrete Klickwege pro Vorsystem — Pleo, Moss, Lexware Office, SevDesk — von Batu ergänzen */}
+## Wie importierst du Buchungen?
 
-Bis die genauen Klickpfade dokumentiert sind, hier die Anlaufstelle pro System: im Vorsystem gibt es in der Regel einen Menüpunkt **DATEV-Export**, **Buchhaltungsvorbereitung** oder **Belegexport**. Der Export läuft entweder ins DUO-Postfach der Kanzlei oder direkt in den Belegeingang des Mandanten. Danach kommt der SmartLogin-Agent daran.
+<Steps>
+  <Step title="Export erstellen">
+    Exportiere im Vorsystem den **Buchungsstapel** und die **Belegbilder**. Wähle dabei den Export für den **manuellen Import in DATEV**, auf keinen Fall den **DATEV-Datenservice**. Ein Export pro Monat.
 
-## Karten- und Rechnungsbelege getrennt behandeln
+    {/* TODO Lora: Sobald live, ergänzen: „Exportiere zusätzlich die Debitoren- und Kreditorenstammdaten.“ */}
+  </Step>
+  <Step title="Import öffnen">
+    Öffne in Ava **Buchhaltung → 1 Belege importieren**, klicke auf **Belege importieren** und wähle **Vorsysteme importieren**.
 
-Bei Vorsystemen für Kartenausgaben (Pleo, Moss) laufen zwei verschiedene Datenströme:
+    {/* TODO Screenshot: Auswahl mit Vorsysteme importieren (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
+  </Step>
+  <Step title="Dateien hochladen">
+    Lade die ZIP-Dateien hoch. Pro Mandant gehen bis zu zwei ZIP-Dateien auf einmal, jede bis 500 MB. Buchungsstapel und Belegbilder kannst du so in einem Schritt hochladen.
+  </Step>
+  <Step title="Import starten">
+    Klicke auf **Vorsystem-Export importieren**.
 
-- **Belege** (Rechnungen, Quittungen) — kommen über DUO in Limetax und werden dort als Eingangsrechnung geführt.
-- **Abrechnungen der Karte** (monatliche Kartenauszüge) — landen unter [Umsätze importieren](/bank/umsaetze-importieren) als Kontoauszug für das entsprechende Finanzkonto.
+    {/* TODO Lora: Heißt der Button nach dem Release weiter „Vorsystem-Export importieren“? */}
+  </Step>
+</Steps>
 
-Beide Ströme werden erst beim Bank-[Matching](/bank/matching) zusammengeführt. Das heißt: Wenn du bei einem Moss-Mandanten nur die Belege siehst, aber keine Abrechnung, fehlt der zweite Weg. Umgekehrt genauso.
+## Hinweise
 
-## Wenn Belege dauerhaft fehlen
+- Belegbilder sind Pflicht. Einen Export nur mit Buchungsdaten ohne Belegbilder nimmt Ava nicht an.
+- Belegbilder ordnet Ava automatisch über den DATEV-Beleglink der passenden Buchung zu.
+- Importiert werden Kreditoren- und Debitorenbuchungen mit Beleg. Buchungen auf Geldkonten übernimmt Ava als Bankbuchungen.
+- Fremdwährung wird übernommen, zum Kurs aus dem Vorsystem.
+- Was Ava nicht eindeutig zuordnen kann, etwa reine Sachkontenbuchungen oder Personenkonten ohne Beleg, bleibt mit Begründung zur manuellen Buchung stehen.
+- Steht ein Beleg im Export doppelt, markiert Ava ihn als **Im Vorsystem doppelt erfasst**.
 
-Wenn nach mehreren Agent-Läufen Belege fehlen, die sichtbar im Vorsystem liegen, hilft nur der direkte Weg über den Mandanten oder das Vorsystem-Support-Team. Häufigste Ursachen: der Vorsystem-Nutzer hat keine Rechte, Belege nach DUO zu pushen; der Mandant hat den Batch-Export vergessen; die DUO-Anbindung braucht einen erneuten Login.
+{/* TODO Lora: Mit Batu klären, ob Ava bereits importierte Buchungen bei einem zweiten Upload überspringt, und hier ergänzen. */}
+
+## Nach dem Import
+
+- Die Rechnungen liegen mit ihrer Vorkontierung unter **Eingangsrechnung** bzw. **Ausgangsrechnung**.
+- Von dort aus prüfst und gibst du sie frei wie jeden anderen Beleg und überträgst sie mit dem nächsten [Buchungsstapel](/export/stapel-uebertragen) an DATEV.
+
+## Anleitung für dein Vorsystem
+
+Wie du den Export im jeweiligen Vorsystem erstellst, zeigen diese Anleitungen Schritt für Schritt.
+
+{/* TODO Lora: Logos als PNG liefern -> images/belege/vorsysteme/sevdesk-logo.png, dann icon="/images/belege/vorsysteme/sevdesk-logo.png" setzen. Moss folgt mit eigener Seite und Kachel, sobald der Export dort möglich ist. */}
 
 <Columns cols={2}>
-  <Card title="SmartLogin-Agent" icon="qrcode" href="/belege/smartlogin-agent">
-    So läuft der Import in Limetax.
+  <Card title="sevDesk" icon="file-export" href="/belege/vorsysteme/sevdesk">
+    Export im Steuerberaterportal von sevDesk.
   </Card>
 
-  <Card title="Umsätze importieren" icon="file-import" href="/bank/umsaetze-importieren">
-    Wohin Kartenabrechnungen aus Pleo und Moss gehen.
+  <Card title="Lexware Office" icon="file-export" href="/belege/vorsysteme/lexware-office">
+    Ehemals lexoffice. Export im Steuerberater-Zugang.
   </Card>
 </Columns>
