@@ -44,7 +44,7 @@ Der Mandant muss mit DATEV verbunden sein. Prüf das in den **Stammdaten** des M
 
 ## Hinweise
 
-- Belegbilder sind Pflicht. Ohne Belegbilder oder ohne Buchungsstapel nimmt Ava den Upload nicht an.
+- Belegbilder sind Pflicht. Einen Export nur mit Buchungsdaten ohne Belegbilder nimmt Ava nicht an.
 - Belegbilder ordnet Ava automatisch über den DATEV-Beleglink der passenden Buchung zu.
 - Importiert werden Kreditoren- und Debitorenbuchungen mit Beleg. Buchungen auf Geldkonten übernimmt Ava als Bankbuchungen.
 - Fremdwährung wird übernommen, zum Kurs aus dem Vorsystem.
@@ -62,10 +62,14 @@ Der Mandant muss mit DATEV verbunden sein. Prüf das in den **Stammdaten** des M
 
 Wie du den Export im jeweiligen Vorsystem erstellst, zeigen diese Anleitungen Schritt für Schritt.
 
-{/* TODO Lora: Logos als PNG liefern -> images/belege/vorsysteme/sevdesk-logo.png, dann icon="/images/belege/vorsysteme/sevdesk-logo.png" setzen. Lexware Office und Moss folgen mit eigenen Seiten und Kacheln. */}
+{/* TODO Lora: Logos als PNG liefern -> images/belege/vorsysteme/sevdesk-logo.png, dann icon="/images/belege/vorsysteme/sevdesk-logo.png" setzen. Moss folgt mit eigener Seite und Kachel, sobald der Export dort möglich ist. */}
 
 <Columns cols={2}>
   <Card title="sevDesk" icon="file-export" href="/belege/vorsysteme/sevdesk">
     Export im Steuerberaterportal von sevDesk.
+  </Card>
+
+  <Card title="Lexware Office" icon="file-export" href="/belege/vorsysteme/lexware-office">
+    Ehemals lexoffice. Export im Steuerberater-Zugang.
   </Card>
 </Columns>
