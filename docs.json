@@ -64,6 +64,7 @@
         "pages": [
           "chat/mandant-und-kontext",
           "chat/arbeitsordner",
+    "chat/pdf-ausfuellen",
           "chat/outlook-und-teams",
           "chat/datev-connect",
           "chat/integrationen",
