@@ -1,45 +1,58 @@
 ---
 title: "Export aus dem Vorsystem in Ava hochladen"
 sidebarTitle: "Vorsysteme"
-description: "Wie du Belege und Vorkontierung aus Vorsystemen wie sevDesk oder Lexware Office als Export in Ava bringst."
+description: "Wie du Buchungsstapel und Belegbilder aus Vorsystemen wie sevDesk oder Lexware Office in Ava übernimmst."
+keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "Buchungsdatenservice", "Buchungsstapel", "Belegbilder"]
 ---
 
-{/* TODO Lora: Erst mergen, wenn der Upload von Vorsystem-Exporten live ist (Batu, Ticket TEC-XXXX ergänzen). */}
+{/* TODO Lora: Erst mergen, wenn der Vorsystem-Import für alle Kanzleien freigeschaltet ist (im Code hinter dem Schalter bookkeeping-source-system-import). Ticketnummer von Batu ergänzen. */}
 
-Führt ein Mandant seine Belege nicht in DATEV Unternehmen online, sondern in einem Vorsystem, holst du sie über einen Export in Ava. Der Export enthält alle Rechnungen eines Zeitraums samt der Vorkontierung, die im Vorsystem schon gemacht wurde.
+Bucht ein Mandant seine Rechnungen in einem Vorsystem statt in DATEV Unternehmen online, übernimmst du sie per Export in Ava. Der Export bringt alle Rechnungen eines Zeitraums mit, und jede Rechnung ihre Vorkontierung aus dem Vorsystem. In Ava prüfst und gibst du sie dann frei wie jeden anderen Beleg.
 
-## Was für jedes Vorsystem gilt
-
-Egal aus welchem System der Export kommt, er muss diese Einstellungen haben:
+## Was der Export enthalten muss
 
 | Einstellung | Wert |
 | --- | --- |
 | Format | **Buchungsdatenservice (BDS)**, nicht Rechnungsdatenservice (RDS) |
-| Inhalt | **Belegbilder** und **Buchungsstapel**, beides angehakt |
+| Inhalt | **Buchungsstapel** und **Belegbilder**, beides angehakt |
 | Zeitraum | ein Monat pro Export |
 
-Nur mit Belegbildern und Buchungsstapel zusammen kommen alle Rechnungen in einem Export, und jede Rechnung bringt ihre Vorkontierung mit. Fehlt eins von beidem, fehlen in Ava entweder die Belege oder die Kontierung.
+Ava braucht beides: Aus dem Buchungsstapel kommen Beträge und Kontierung, aus den Belegbildern die Rechnungen selbst. Fehlt eins davon, lehnt Ava den Upload ab.
 
-{/* TODO Lora: Mit Batu klären, ob der Export als eine ZIP-Datei herauskommt und was mit Belegen passiert, die zusätzlich in DUO liegen. */}
+Manche Vorsysteme liefern Buchungsstapel und Belegbilder als zwei ZIP-Dateien. Dann lädst du beide zusammen hoch.
 
-## Den Export in Ava hochladen
+## So lädst du den Export hoch
 
 <Steps>
   <Step title="Export im Vorsystem erstellen">
-    Wie das im jeweiligen System geht, steht auf den Seiten unten.
+    Wie das im jeweiligen System geht, steht in den Anleitungen [weiter unten](#anleitung-für-dein-vorsystem).
   </Step>
   <Step title="Belegimport öffnen">
     Öffne beim Mandanten **Buchhaltung → 1 Belege importieren** und klicke oben rechts auf **Belege importieren**.
   </Step>
-  <Step title="Export hochladen">
-    Wähle **[Name der Option, sobald live]** und zieh die Exportdatei in das Feld.
+  <Step title="Vorsystem-Export wählen">
+    Wähle **RDS / Vorsystem-Export**. Die Beschriftung nennt RDS, gemeint ist jeder Export aus dem Vorsystem.
 
-    {/* TODO Screenshot: Auswahl Weitere Belege importieren mit der Option für Vorsystem-Exporte (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
+    {/* TODO Screenshot: Auswahl Weitere Belege importieren mit RDS / Vorsystem-Export (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
+  </Step>
+  <Step title="ZIP-Dateien hochladen">
+    Zieh die ZIP-Datei in das Feld, bei zwei Dateien beide auf einmal. Pro Datei sind bis zu 500 MB möglich. Klicke auf **Vorsystem-Export importieren**.
   </Step>
   <Step title="Import prüfen">
-    Ava zeigt die Belege unter **Import prüfen**. Erst danach laufen sie in die Belegliste, mit der Vorkontierung aus dem Vorsystem als Vorschlag.
+    Ava liest den Export und legt die Rechnungen an. Was Ava nicht selbst zuordnen kann, steht danach mit Begründung zur manuellen Bearbeitung bereit.
   </Step>
 </Steps>
+
+<Check>
+  Die Rechnungen liegen mit der Vorkontierung aus dem Vorsystem in **Eingangsrechnung** bzw. **Ausgangsrechnung**. Bearbeitet werden sie dort, nicht in der Importprüfung.
+</Check>
+
+## Was Ava übernimmt und was nicht
+
+- **Rechnungen**: Jede Buchung auf einen Kreditor oder Debitor mit Beleg wird eine Rechnung. Das Belegbild ordnet Ava über den Beleglink im Buchungsstapel zu.
+- **Bankbuchungen**: Buchungen auf ein Geldkonto übernimmt Ava als Bankbuchung.
+- **Fremdwährung**: Rechnungen in Fremdwährung kommen mit, umgerechnet zum Kurs aus dem Vorsystem.
+- **Zur manuellen Buchung** bleiben Buchungen, die Ava nicht eindeutig zuordnen kann, etwa reine Sachkontenbuchungen, Buchungen auf zwei Personenkonten, Personenkonten ohne Beleg, Gebühren ohne passende Rechnung oder Skonto zu einer Rechnung, die nicht im Export ist. Bei jeder steht der Grund.
 
 ## Anleitung für dein Vorsystem
 
@@ -55,16 +68,34 @@ Nur mit Belegbildern und Buchungsstapel zusammen kommen alle Rechnungen in einem
   </Card>
 </Columns>
 
-<AccordionGroup>
-  <Accordion title="In Ava fehlen Belege oder die Vorkontierung">
-    **Ursache:** Beim Export war **Belegbilder** oder **Buchungsstapel** nicht angehakt.
+## Wenn der Import nicht klappt
 
-    **Lösung:** Export mit beiden Optionen neu erstellen und erneut hochladen.
+<AccordionGroup>
+  <Accordion title="„Zum Buchungsstapel fehlen die Belegbilder“ oder „Der Export enthält nur Belegbilder ohne Buchungsdaten“">
+    **Lösung:** Export mit **Buchungsstapel** und **Belegbildern** neu erstellen. Kommen beide als getrennte ZIP-Dateien, lade sie zusammen hoch.
   </Accordion>
 
-  <Accordion title="Der Export wird nicht angenommen">
-    **Lösung:** Prüf, ob im Vorsystem das Format **Buchungsdatenservice (BDS)** gewählt war und nicht Rechnungsdatenservice (RDS). Wenn nicht, Export neu erstellen.
+  <Accordion title="„Der Upload enthält mehr als einen Buchungsstapel“">
+    **Lösung:** Jeden Export einzeln hochladen, zum Beispiel einen Monat nach dem anderen.
+  </Accordion>
 
-    {/* TODO Lora: Fehlermeldung von Ava bei falschem Format im Wortlaut ergänzen, sobald live. */}
+  <Accordion title="„Der Buchungsstapel nennt keinen Kontenrahmen“">
+    **Ursache:** Weder der Export noch DATEV nennen den Kontenrahmen des Mandanten.
+
+    **Lösung:** Kontenrahmen des Mandanten in DATEV pflegen, **DATEV-Daten aktualisieren** und erneut hochladen.
+  </Accordion>
+
+  <Accordion title="„Dieser Mandant ist nicht mit DATEV verbunden“">
+    **Lösung:** Der Import braucht die DATEV-Verbindung des Mandanten. Siehe [DATEV-Verbindung](/fehler/datev-verbindung).
+  </Accordion>
+
+  <Accordion title="„Im Vorsystem doppelt erfasst“">
+    **Ursache:** Derselbe Beleg steht im Export zweimal, er ist im Vorsystem doppelt gebucht.
+
+    **Lösung:** Im Vorsystem prüfen, welche Erfassung gilt, und die andere stornieren.
+  </Accordion>
+
+  <Accordion title="„Die DATEV-Exportdatei konnte nicht gelesen werden“">
+    **Lösung:** Prüf, ob im Vorsystem das Format **Buchungsdatenservice** gewählt war, und erstelle den Export neu.
   </Accordion>
 </AccordionGroup>
