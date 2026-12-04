@@ -35,7 +35,7 @@ Der Button startet noch keinen Abruf, sondern öffnet die Auswahl **Weitere Bele
 - **DATEV Unternehmen online** — der Regelfall. Klicke auf **Jetzt aus DUO importieren**.
 - **DUO-Export manuell hochladen** — CSV + ZIP, wenn der Abruf nicht klappt oder du den Export schon hast.
 - **Dateien hochladen** — einzelne PDF- oder Bilddateien, die an DATEV übergeben und automatisch klassifiziert werden.
-- **RDS / Vorsystem-Export** — ZIP aus Moss, sevDesk oder Lexware Office, Belege plus Buchungsdaten.
+- **RDS / Vorsystem-Export** — ZIP aus Moss, sevDesk oder Lexware Office, Belege plus Buchungsdaten. Mehr dazu unter [Vorsystem-Export importieren](#vorsystem-export-importieren).
 
 <Frame caption="Die vier Wege, Belege zu importieren">
   ![Auswahl Weitere Belege importieren mit DATEV Unternehmen online, DUO-Export, Dateien hochladen und RDS / Vorsystem-Export](/images/duo-import-auswahl.png "Auswahl Weitere Belege importieren mit DATEV Unternehmen online, DUO-Export, Dateien hochladen und RDS / Vorsystem-Export")
@@ -50,6 +50,28 @@ Danach landest du auf **Import prüfen**: Limetax entpackt das Belegpaket aus DU
 </Frame>
 
 Zurück auf der Seite **Belegimport** klappst du unten den **Importverlauf** auf und siehst, wann der letzte Lauf war und was er gebracht hat.
+
+## Vorsystem-Export importieren
+
+Für Mandanten mit Vorsystem ohne DUO lädst du den Export als ZIP hoch. Wähle dazu **RDS / Vorsystem-Export** und klicke auf **Vorsystem-Export importieren**. Der Mandant muss mit DATEV verbunden sein, sonst weist dich die App auf die **DATEV-Verbindung** der Mandantenseite hin.
+
+Du kannst zwei Formate hochladen:
+
+- **RDS-Export** aus Moss, sevDesk oder Lexware Office.
+- **Buchungsstapel** (`EXTF_Buchungsstapel*.csv`) mit den Belegbildern. Lexware liefert zwei ZIP-Dateien, eine mit den Buchungen und eine mit den Belegbildern. Lade beide gemeinsam hoch, bis zu zwei ZIP-Dateien je Import.
+
+<Frame caption="Hochladen eines Vorsystem-Exports">
+  {/* TODO Screenshot: Seite Vorsystem-Export importieren mit Upload-Bereich und Button Vorsystem-Export importieren, Testmandant 45000 -> images/belege/vorsystem-export-upload.png */}
+</Frame>
+
+Was der Import mit dem Export macht:
+
+- **Aufgeteilte Belege:** Lexware und sevDesk liefern einen Beleg mit mehreren Buchungszeilen, etwa je Steuerschlüssel oder Konto. Limetax führt die Zeilen zu einer Rechnung zusammen.
+- **Verschachtelte ZIP-Dateien**, wie sevDesk sie erzeugt, liest Limetax ohne Umweg.
+- **Kurs, Belegfeld 1 und Betrag mit Vorzeichen** übernimmt Limetax aus dem Export. Die Rechnung behält die Rechnungsnummer des Vorsystems.
+- **Doppelt erfasste Belege:** Hat das Vorsystem einen Beleg im selben Export zweimal erfasst, hält Limetax die zweite Erfassung als mögliches Duplikat an. In der Importprüfung steht dann **Im Vorsystem doppelt erfasst**. Prüfe im Vorsystem, welche Erfassung gilt, und korrigiere oder storniere die andere.
+
+{/* TODO Lora: Der Import legt auch Buchungen auf Geldkonten als Bankbuchungen an, verknüpft sie mit Rechnungen (auch per KI-Abgleich, Verknüpfung lösbar) und lässt das Personenkonto der Zahlung von der Buchungs-Engine bestimmen. Das gehört in die Gruppe bank/, die gesperrt ist. Bitte entscheiden, wo und ob das beschrieben wird. */}
 
 ## Was der Import holt
 
