@@ -28,7 +28,15 @@
           "belege/duo-import",
           "belege/smartlogin-agent",
           "belege/manuell-herunterladen",
-          "belege/vorsysteme",
+          {
+            "group": "Vorsysteme",
+            "icon": "file-export",
+            "root": "belege/vorsysteme",
+            "expanded": false,
+            "pages": [
+              "belege/vorsysteme/sevdesk"
+            ]
+          },
           "belege/fehlende-belege-anfordern"
         ]
       },
