@@ -26,9 +26,9 @@
         "icon": "file-arrow-up",
         "pages": [
           "belege/duo-import",
-          "belege/vorsysteme",
           "belege/smartlogin-agent",
           "belege/manuell-herunterladen",
+          "belege/vorsysteme",
           "belege/fehlende-belege-anfordern"
         ]
       },
