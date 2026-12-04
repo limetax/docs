@@ -1,66 +1,83 @@
 ---
 title: "Export aus dem Vorsystem in Ava hochladen"
 sidebarTitle: "Vorsysteme"
-description: "Wie du Buchungsstapel und Belegbilder aus Vorsystemen wie sevDesk oder Lexware Office in Ava übernimmst."
-keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "Buchungsdatenservice", "Buchungsstapel", "Belegbilder"]
+description: "Wie du Buchungsstapel und Belegbilder im DATEV-Format aus einem Vorsystem wie sevDesk oder Lexware Office in Ava übernimmst."
+keywords: ["Vorsystem", "sevDesk", "Lexware Office", "lexoffice", "Buchungsdatenservice", "Buchungsstapel", "Belegbilder", "Vorsysteme importieren"]
 ---
 
 {/* TODO Lora: Erst mergen, wenn der Vorsystem-Import für alle Kanzleien freigeschaltet ist (im Code hinter dem Schalter bookkeeping-source-system-import). Ticketnummer von Batu ergänzen. */}
 
-Bucht ein Mandant seine Rechnungen in einem Vorsystem statt in DATEV Unternehmen online, übernimmst du sie per Export in Ava. Der Export bringt alle Rechnungen eines Zeitraums mit, und jede Rechnung ihre Vorkontierung aus dem Vorsystem. In Ava prüfst und gibst du sie dann frei wie jeden anderen Beleg.
+Mit dem Vorsystem-Import übernimmst du Buchungen und Belegbilder im DATEV-Format aus einer anderen Software nach Ava. Der typische Fall ist ein Mandant, der seine Rechnungen nicht in DATEV Unternehmen online ablegt, sondern in einem Vorsystem wie sevDesk oder Lexware Office erfasst und dort schon vorkontiert.
 
-## Was der Export enthalten muss
+Ein Export bringt alle Rechnungen eines Zeitraums auf einmal mit, jede mit ihrer Vorkontierung aus dem Vorsystem. In Ava prüfst und gibst du sie danach frei wie jeden anderen Beleg und überträgst sie mit dem nächsten Buchungsstapel an DATEV.
 
-| Einstellung | Wert |
-| --- | --- |
-| Format | **Buchungsdatenservice (BDS)**, nicht Rechnungsdatenservice (RDS) |
-| Inhalt | **Buchungsstapel** und **Belegbilder**, beides angehakt |
-| Zeitraum | ein Monat pro Export |
+## Voraussetzung: der Mandant ist mit DATEV verbunden
 
-{/* TODO Lora: Sobald die Übernahme der Debitoren- und Kreditorenstammdaten live ist, diese Zeile in die Tabelle aufnehmen und den Satz darunter freischalten:
-| Stammdaten | **Debitoren- und Kreditorenstammdaten** mitexportieren |
-Mit den Stammdaten kommen die Geschäftspartner mit Namen nach Ava, nicht nur mit Kontonummer. */}
+Der Import funktioniert nur für Mandanten, die in Ava mit DATEV verbunden sind. Ava braucht die Verbindung, um Kontenrahmen, Wirtschaftsjahre und Sachkontenlänge des Mandanten zu kennen und die Belege später an DATEV zu übertragen.
 
-Ava braucht beides: Aus dem Buchungsstapel kommen Beträge und Kontierung, aus den Belegbildern die Rechnungen selbst. Fehlt eins davon, lehnt Ava den Upload ab.
+<Steps>
+  <Step title="Stammdaten des Mandanten öffnen">
+    Öffne den Mandanten und geh auf **Stammdaten**. Dort findest du die Karte **DATEV-Verbindung**.
+  </Step>
+  <Step title="Status prüfen">
+    Steht neben **DATEV** der Status **Nicht verbunden**, musst du die Verbindung herstellen. Steht dort, dass der Mandant verbunden ist, kannst du direkt mit dem Import weitermachen.
 
-Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsystem Buchungsstapel und Belegbilder getrennt, gehören beide Dateien in denselben Upload.
+    <Frame caption="Karte DATEV-Verbindung in den Stammdaten eines nicht verbundenen Mandanten">
+      ![Karte DATEV-Verbindung mit dem Status Nicht verbunden, Status Inaktiv und den Buttons Mit DATEV verbinden und Verbundene Anwendungen](/images/belege/vorsysteme/datev-verbindung.png "Karte DATEV-Verbindung mit dem Status Nicht verbunden, Status Inaktiv und den Buttons Mit DATEV verbinden und Verbundene Anwendungen")
+    </Frame>
+  </Step>
+  <Step title="Mit DATEV verbinden">
+    Klicke auf **Mit DATEV verbinden** und melde dich bei DATEV an. Danach steht der Mandant auf verbunden.
 
-## So lädst du den Export hoch
+    {/* TODO Lora: Ablauf nach dem Klick kurz beschreiben (Anmeldung mit SmartCard / SmartLogin? Mandant in DATEV auswählen?) und den Status nach erfolgreicher Verbindung im Wortlaut ergänzen. */}
+  </Step>
+</Steps>
+
+## So importierst du Buchungen aus dem Vorsystem
 
 <Steps>
   <Step title="Export im Vorsystem erstellen">
-    Such im Vorsystem den **DATEV-Export** und stell ihn ein wie in der Tabelle oben. Lade die Datei auf deinen Rechner herunter.
+    Erstelle im Vorsystem einen **DATEV-Export** im Format **Buchungsdatenservice (BDS)**, nicht Rechnungsdatenservice (RDS). Hak dabei **Buchungsstapel** und **Belegbilder** an und wähl als Zeitraum einen Monat.
+
+    {/* TODO Lora: Sobald die Übernahme der Debitoren- und Kreditorenstammdaten live ist, hier ergänzen: „Exportiere zusätzlich die Debitoren- und Kreditorenstammdaten.“ */}
   </Step>
   <Step title="Belegimport öffnen">
     Öffne beim Mandanten **Buchhaltung → 1 Belege importieren** und klicke oben rechts auf **Belege importieren**.
   </Step>
-  <Step title="Vorsystem-Export wählen">
-    Wähle **Vorsysteme importieren**.
+  <Step title="Vorsysteme importieren wählen">
+    Wähle in der Auswahl **Vorsysteme importieren**.
 
     {/* TODO Screenshot: Auswahl Weitere Belege importieren mit Vorsysteme importieren (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
   </Step>
-  <Step title="ZIP-Dateien hochladen">
-    Zieh die ZIP-Datei in das Feld, bei zwei Dateien beide auf einmal. Pro Datei sind bis zu 500 MB möglich.
-
-    Klicke auf **Vorsystem-Export importieren**.
+  <Step title="Dateien hochladen">
+    Zieh die ZIP-Datei in das Feld. Pro Mandant kannst du bis zu zwei ZIP-Dateien auf einmal hochladen, jede bis 500 MB. Liefert das Vorsystem Buchungsstapel und Belegbilder als getrennte Dateien, lädst du beide zusammen in einem Schritt hoch.
+  </Step>
+  <Step title="Import starten">
+    Klicke auf **Vorsystem-Export importieren**. Ava liest den Export und legt die Rechnungen an.
 
     {/* TODO Lora: Heißt der Button nach dem Release weiter „Vorsystem-Export importieren“? */}
   </Step>
-  <Step title="Import prüfen">
-    Ava liest den Export und legt die Rechnungen an. Was Ava nicht selbst zuordnen kann, steht danach mit Begründung zur manuellen Bearbeitung bereit.
-  </Step>
 </Steps>
 
+## Hinweise
+
+- **Belegbilder sind Pflicht.** Ohne Belegbilder oder ohne Buchungsstapel lehnt Ava den Upload ab. Erst beides zusammen ergibt die Rechnung mit ihrer Kontierung.
+- **Belegbilder ordnet Ava automatisch zu**, und zwar über den DATEV-Beleglink im Buchungsstapel. Du musst nichts von Hand verknüpfen.
+- **Übernommen werden Buchungen auf Kreditoren und Debitoren mit Beleg.** Daraus wird je eine Eingangs- oder Ausgangsrechnung.
+- **Buchungen auf Geldkonten** übernimmt Ava als Bankbuchungen.
+- **Fremdwährung** kommt mit, umgerechnet zum Kurs aus dem Vorsystem.
+- **Was Ava nicht eindeutig zuordnen kann**, bleibt zur manuellen Buchung stehen, jeweils mit Grund. Das sind etwa reine Sachkontenbuchungen, Buchungen auf zwei Personenkonten, Personenkonten ohne Beleg, Gebühren ohne passende Rechnung oder Skonto zu einer Rechnung, die nicht im Export ist.
+- **Doppelt erfasste Belege** im selben Export markiert Ava mit **Im Vorsystem doppelt erfasst**.
+
+{/* TODO Lora: Mit Batu klären, ob Ava bereits importierte Buchungen bei einem zweiten Upload desselben Monats überspringt, und das hier als Hinweis ergänzen. */}
+
+## Nach dem Import
+
 <Check>
-  Die Rechnungen liegen mit der Vorkontierung aus dem Vorsystem in **Eingangsrechnung** bzw. **Ausgangsrechnung**. Bearbeitet werden sie dort, nicht in der Importprüfung.
+  Die Rechnungen liegen mit der Vorkontierung aus dem Vorsystem unter **Eingangsrechnung** bzw. **Ausgangsrechnung**. Dort prüfst und bearbeitest du sie, nicht in der Importprüfung.
 </Check>
 
-## Was Ava übernimmt und was nicht
-
-- **Rechnungen**: Jede Buchung auf einen Kreditor oder Debitor mit Beleg wird eine Rechnung. Das Belegbild ordnet Ava über den Beleglink im Buchungsstapel zu.
-- **Bankbuchungen**: Buchungen auf ein Geldkonto übernimmt Ava als Bankbuchung.
-- **Fremdwährung**: Rechnungen in Fremdwährung kommen mit, umgerechnet zum Kurs aus dem Vorsystem.
-- **Zur manuellen Buchung** bleiben Buchungen, die Ava nicht eindeutig zuordnen kann, etwa reine Sachkontenbuchungen, Buchungen auf zwei Personenkonten, Personenkonten ohne Beleg, Gebühren ohne passende Rechnung oder Skonto zu einer Rechnung, die nicht im Export ist. Bei jeder steht der Grund.
+Ab hier läuft alles wie bei Belegen aus DUO: Du prüfst die Vorkontierung, gibst frei und überträgst den Buchungsstapel an DATEV. Siehe [Eingangsrechnungen prüfen und freigeben](/rechnungen/eingangsrechnungen-pruefen) und [Buchungsstapel übertragen](/export/stapel-uebertragen).
 
 {/* TODO Lora: Später je Vorsystem (sevDesk, Lexware Office …) eine Anleitung mit Screenshots als eigene Seite und hier Kacheln mit Logos (Untergruppe Vorsysteme unter Belege, zugeklappt). */}
 
@@ -82,7 +99,7 @@ Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsy
   </Accordion>
 
   <Accordion title="„Dieser Mandant ist nicht mit DATEV verbunden“">
-    **Lösung:** Der Import braucht die DATEV-Verbindung des Mandanten. Siehe [DATEV-Verbindung](/fehler/datev-verbindung).
+    **Lösung:** Erst die DATEV-Verbindung herstellen, wie oben unter [Voraussetzung](#voraussetzung-der-mandant-ist-mit-datev-verbunden) beschrieben.
   </Accordion>
 
   <Accordion title="„Im Vorsystem doppelt erfasst“">
