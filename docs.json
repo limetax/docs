@@ -30,7 +30,6 @@
           "belege/manuell-herunterladen",
           {
             "group": "Vorsysteme",
-            "icon": "file-export",
             "root": "belege/vorsysteme",
             "expanded": false,
             "pages": [
