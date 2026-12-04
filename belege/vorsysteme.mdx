@@ -17,9 +17,13 @@ Bucht ein Mandant seine Rechnungen in einem Vorsystem statt in DATEV Unternehmen
 | Inhalt | **Buchungsstapel** und **Belegbilder**, beides angehakt |
 | Zeitraum | ein Monat pro Export |
 
+{/* TODO Lora: Sobald die Übernahme der Debitoren- und Kreditorenstammdaten live ist, diese Zeile in die Tabelle aufnehmen und den Satz darunter freischalten:
+| Stammdaten | **Debitoren- und Kreditorenstammdaten** mitexportieren |
+Mit den Stammdaten kommen die Geschäftspartner mit Namen nach Ava, nicht nur mit Kontonummer. */}
+
 Ava braucht beides: Aus dem Buchungsstapel kommen Beträge und Kontierung, aus den Belegbildern die Rechnungen selbst. Fehlt eins davon, lehnt Ava den Upload ab.
 
-Manche Vorsysteme liefern Buchungsstapel und Belegbilder als zwei ZIP-Dateien. Dann lädst du beide zusammen hoch.
+Pro Mandant lädst du bis zu zwei ZIP-Dateien auf einmal hoch. Liefert das Vorsystem Buchungsstapel und Belegbilder getrennt, gehören beide Dateien in denselben Upload.
 
 ## So lädst du den Export hoch
 
@@ -31,12 +35,14 @@ Manche Vorsysteme liefern Buchungsstapel und Belegbilder als zwei ZIP-Dateien. D
     Öffne beim Mandanten **Buchhaltung → 1 Belege importieren** und klicke oben rechts auf **Belege importieren**.
   </Step>
   <Step title="Vorsystem-Export wählen">
-    Wähle **RDS / Vorsystem-Export**. Die Beschriftung nennt RDS, gemeint ist jeder Export aus dem Vorsystem.
+    Wähle **Vorsysteme importieren**.
 
-    {/* TODO Screenshot: Auswahl Weitere Belege importieren mit RDS / Vorsystem-Export (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
+    {/* TODO Screenshot: Auswahl Weitere Belege importieren mit Vorsysteme importieren (Testmandant 45000) -> images/belege/vorsysteme/upload-auswahl.png */}
   </Step>
   <Step title="ZIP-Dateien hochladen">
-    Zieh die ZIP-Datei in das Feld, bei zwei Dateien beide auf einmal. Pro Datei sind bis zu 500 MB möglich. Klicke auf **Vorsystem-Export importieren**.
+    Zieh die ZIP-Datei in das Feld, bei zwei Dateien beide auf einmal. Pro Datei sind bis zu 500 MB möglich.
+
+    {/* TODO Lora: Heißt der Button danach weiter „Vorsystem-Export importieren“? */} Klicke auf **Vorsystem-Export importieren**.
   </Step>
   <Step title="Import prüfen">
     Ava liest den Export und legt die Rechnungen an. Was Ava nicht selbst zuordnen kann, steht danach mit Begründung zur manuellen Bearbeitung bereit.
