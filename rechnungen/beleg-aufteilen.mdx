@@ -6,9 +6,11 @@ description: "Wie du eine Datei, die mehrere Rechnungen enthält, in einzelne Be
 
 Sammel-Downloads aus Lieferantenportalen enthalten oft mehrere Rechnungen in einer PDF — nicht selten von verschiedenen Kreditoren. Daraus lässt sich kein sauberer Buchungssatz bauen: Jede Rechnung braucht ihr eigenes Gegenkonto, ihre eigene Rechnungsnummer und ihr eigenes Belegdatum.
 
-Limetax erkennt das und hält den Beleg zurück, statt einen gemischten Vorschlag zu erzeugen. Er steht dann unter **Manuell** und trägt den roten Tag **Mehrere Belege**. In der KI-Analyse steht daneben, welche weitere Rechnung erkannt wurde, samt Nummer.
+Limetax erkennt das und teilt die Datei selbst auf, wenn die Seitengrenzen eindeutig sind: Die Rechnungen müssen die Seiten der PDF genau einmal abdecken. Jeder Teil läuft durch die normale Vorkontierung und liegt unter **Zur Prüfung**. Das Original wird archiviert, in DATEV wird nichts neu abgelegt.
 
-## So teilst du auf
+Sind die Seitengrenzen nicht eindeutig, hält Limetax den Beleg zurück, statt einen gemischten Vorschlag zu erzeugen. Er steht dann unter **Manuell** und trägt den roten Tag **Mehrere Belege**. In der KI-Analyse steht daneben, welche weitere Rechnung erkannt wurde, samt Nummer.
+
+## So teilst du auf, wenn Limetax es nicht selbst kann
 
 Öffne den Beleg. Im Kopf des Drawers steht neben dem Status **In Ava aufteilen**. Der Button erscheint nur bei Belegen, die aus genau diesem Grund gehalten werden.
 
