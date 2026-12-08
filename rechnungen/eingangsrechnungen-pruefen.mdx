@@ -34,7 +34,13 @@ Die Tags sperren keine Freigabe. Sie zeigen dir nur, worauf du schauen sollst. S
 
 Klick auf eine Zeile, dann öffnet sich die Detailansicht: links das Belegbild, rechts die Kontierung.
 
-Im Bereich **Buchungssätze** prüfst du Sachkonto, BU-Schlüssel, Betrag und gegebenenfalls die Kostenstelle. Der **Restbetrag** unter den Zeilen muss auf 0,00 € stehen. Steht dort noch etwas, geht die Buchung nicht auf. Bei mehreren Kostenarten teilst du sie über [Splitbuchungen](/rechnungen/splitbuchungen) auf.
+Im Bereich **Buchungssätze** prüfst du Sachkonto, BU-Schlüssel, Betrag und gegebenenfalls die Kostenstelle. Das Feld **BU-Schlüssel** ist eine Auswahl mit Suche. Klicke ins Feld, dann siehst du die BU-Schlüssel, die DATEV für diesen Mandanten und das Wirtschaftsjahr des Belegdatums liefert, jeweils mit Namen. Tipp einen Teil des Namens, etwa `13b` oder `Leistungen ausl`, und wähle den Treffer mit den Pfeiltasten und `Enter` oder `Tab`. Die Schlüsselnummer kannst du weiter direkt eintippen, auch wenn DATEV sie noch nicht geliefert hat. Mit `Esc` verwirfst du die Suche, mit dem Löschen-Symbol im Feld entfernst du den BU-Schlüssel.
+
+{/* TODO Screenshot: Geöffnete Auswahl im Feld BU-Schlüssel einer Buchungszeile mit Suchbegriff „13b“ und den Treffern (Testmandant 45000, Eingangsrechnung) -> images/rechnungen/bu-schluessel-auswahl.png */}
+
+{/* TODO Lora: Die Auswahl gilt laut Ticket nur für Rechnungsbuchungszeilen. In der Bankbuchung bleibt das Textfeld. Gehört dazu ein Hinweis, oder ist Bank (gesperrt) damit erledigt? */}
+
+Der **Restbetrag** unter den Zeilen muss auf 0,00 € stehen. Steht dort noch etwas, geht die Buchung nicht auf. Bei mehreren Kostenarten teilst du sie über [Splitbuchungen](/rechnungen/splitbuchungen) auf.
 
 <Frame caption="Aufgeklappte Buchungszeile mit Sachkonto, BU-Schlüssel und Kostenstellen">
   ![Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum](/images/rechnungen/buchungssatz-aufgeklappt.png "Bereich Buchungssätze mit Restbetrag 0,00 € und einer aufgeklappten Zeile mit Buchungstext, Betrag, S/H, Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Leistungsdatum")
