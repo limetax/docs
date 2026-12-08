@@ -1,0 +1,84 @@
+---
+title: "Lerndateien: feste Kontierung pro Geschäftspartner"
+sidebarTitle: "Lerndateien"
+description: "Wie du in Ava festlegst, auf welches Sachkonto die Rechnungen eines Kreditors oder Debitors gebucht werden, und was mit der Lerndatei aus DATEV passiert."
+keywords: ["Lerndatei", "Lerndateien", "Kontierungsregel", "Buchungsregel", "Geschäftspartner", "Vorschläge"]
+---
+
+{/* TODO Lora: Screenshots fehlen. Seite in 45000 aufnehmen, sobald die Lerndateien dort laden (bei meinem Versuch: „Lerndateien konnten nicht geladen werden“) -> images/rechnungen/lerndateien-uebersicht.png und lerndateien-vorschlaege.png */}
+
+In den Lerndateien legst du pro Mandant fest, auf welches Sachkonto die Rechnungen eines bestimmten Geschäftspartners gebucht werden. Gibt es für einen Kreditor oder Debitor eine aktive Regel, kontiert Ava seine Rechnungen auf das Konto aus der Regel statt auf den eigenen Vorschlag.
+
+Du findest sie beim Mandanten in der Seitenleiste unter **Lerndateien**, direkt über **Finanzkonten**.
+
+## Was mit der Lerndatei aus DATEV passiert
+
+Beim ersten Öffnen übernimmt Ava die Lerndatei des Mandanten aus DATEV Kanzlei-Rechnungswesen, für Rechnungseingang und Rechnungsausgang. Das passiert **einmal**. Danach pflegst du die Regeln nur noch in Ava.
+
+<Warning>
+  **Beachte!** Änderungen, die du danach in der DATEV-Lerndatei machst, kommen nicht mehr in Ava an. Und Regeln, die du in Ava anlegst oder entfernst, gehen nicht zurück nach DATEV.
+</Warning>
+
+## Der Aufbau der Seite
+
+Die Seite hat zwei Bereiche:
+
+- **Aktiv**: die Regeln, nach denen Ava gerade kontiert. Pro Zeile stehen **Geschäftspartner**, **Konto**, **BU**, **Treffer** und **Herkunft**. Die Herkunft ist entweder **DATEV** (aus der übernommenen Lerndatei) oder **Vorschlag** (von dir übernommen).
+- **Vorschläge**: Regeln, die Ava aus den bisherigen Buchungen des Mandanten ableitet. Die Spalte **Treffer** zeigt, wie viele Buchungen auf dieses Konto gingen, zum Beispiel `9/10`.
+
+Über das Suchfeld oben findest du einen Geschäftspartner schnell. Zu jedem Geschäftspartner zeigt Ava die **letzten Buchungen dieses Partners in DATEV**. Über **Beleg ansehen** öffnest du die Rechnung dazu.
+
+## Vorschläge übernehmen
+
+Ava schlägt eine Regel vor, wenn ein Geschäftspartner im laufenden und im vorigen Wirtschaftsjahr mindestens zwei Buchungen hat und mindestens 90 % davon auf demselben Sachkonto liegen. Sammelkonten wie 70000 schlägt Ava nicht vor, und Geschäftspartner mit einer aktiven Regel auch nicht.
+
+<Steps>
+  <Step title="Vorschlag prüfen">
+    Schau dir Konto, BU und Treffer an. Im Zweifel öffnest du bei den letzten Buchungen ein, zwei Belege.
+  </Step>
+  <Step title="Übernehmen">
+    Klicke beim Vorschlag auf **Übernehmen**. Passen alle Vorschläge, nimmst du **Alle übernehmen**.
+  </Step>
+</Steps>
+
+<Check>
+  Die Regel steht jetzt unter **Aktiv**. Neue Rechnungen dieses Geschäftspartners kontiert Ava ab sofort auf dieses Konto.
+</Check>
+
+Neue Vorschläge zeigt Ava mit einer Zahl neben **Lerndateien** in der Seitenleiste an.
+
+Eine Regel, die nicht mehr passt, nimmst du über **Entfernen** heraus. Danach kontiert wieder Ava selbst.
+
+<AccordionGroup>
+  <Accordion title="Wie erkennt Ava den Geschäftspartner?">
+    Zuerst über die Kreditoren- oder Debitorennummer, dann über den Namen. Namen aus der DATEV-Lerndatei dürfen `*` als Platzhalter enthalten, zum Beispiel `*Remondis*`.
+  </Accordion>
+
+  <Accordion title="Gilt die Regel auch für Splitbuchungen?">
+    Nein. Rechnungen, die auf mehrere Zeilen aufgeteilt werden, kontiert Ava weiter selbst.
+  </Accordion>
+
+  <Accordion title="Wird auch der BU-Schlüssel aus der Regel übernommen?">
+    Nein. Die Regel bestimmt das Sachkonto. Den BU-Schlüssel setzt Ava weiter anhand der Rechnung.
+  </Accordion>
+
+  <Accordion title="Muss ich Rechnungen mit Regel noch prüfen?">
+    Ava kann solche Rechnungen direkt auf **Freigegeben** setzen, wenn sonst nichts auffällt. Meldet die KI-Analyse einen anderen Punkt, etwa eine fehlende Pflichtangabe, landet die Rechnung wie gewohnt unter **Zur Prüfung** oder **Manuell**.
+
+    {/* TODO Lora: Mit Johan bestätigen, ob die automatische Freigabe über Regeln für alle Kanzleien aktiv ist (Schalter bookkeeping-posting-rules-engine) und wie der Status dann heißt. */}
+  </Accordion>
+
+  <Accordion title="„Lerndateien konnten nicht geladen werden“ oder „DATEV-Lerndatei gerade nicht erreichbar“">
+    DATEV war beim Öffnen nicht erreichbar. Lade die Seite später neu. Die Übernahme aus DATEV holt Ava dann automatisch nach.
+  </Accordion>
+</AccordionGroup>
+
+<Columns cols={2}>
+  <Card title="Kreditor in DATEV anlegen" icon="user-plus" href="/rechnungen/kreditor-anlegen">
+    Ohne eigenen Kreditor greift keine Regel, nur das Sammelkonto.
+  </Card>
+
+  <Card title="Eingangsrechnungen prüfen" icon="clipboard-check" href="/rechnungen/eingangsrechnungen-pruefen">
+    Der Arbeits-Loop, in dem die Kontierung aus der Regel ankommt.
+  </Card>
+</Columns>

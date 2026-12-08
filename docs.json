@@ -50,6 +50,7 @@
           "rechnungen/ausgangsrechnungen",
           "rechnungen/splitbuchungen",
           "rechnungen/kreditor-anlegen",
+          "rechnungen/lerndateien",
           "rechnungen/wiederkehrende-buchungen",
           "rechnungen/ki-fragen",
           "rechnungen/beleg-aufteilen"
