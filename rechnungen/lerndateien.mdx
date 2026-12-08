@@ -5,8 +5,6 @@ description: "Wie du in Ava festlegst, auf welches Sachkonto die Rechnungen eine
 keywords: ["Lerndatei", "Lerndateien", "Kontierungsregel", "Buchungsregel", "Geschäftspartner", "Vorschläge"]
 ---
 
-{/* TODO Lora: Screenshots fehlen. Seite in 45000 aufnehmen, sobald die Lerndateien dort laden (bei meinem Versuch: „Lerndateien konnten nicht geladen werden“) -> images/rechnungen/lerndateien-uebersicht.png und lerndateien-vorschlaege.png */}
-
 In den Lerndateien legst du pro Mandant fest, auf welches Sachkonto die Rechnungen eines bestimmten Geschäftspartners gebucht werden. Gibt es für einen Kreditor oder Debitor eine aktive Regel, kontiert Ava seine Rechnungen auf das Konto aus der Regel statt auf den eigenen Vorschlag.
 
 Du findest sie beim Mandanten in der Seitenleiste unter **Lerndateien**, direkt über **Finanzkonten**.
@@ -26,7 +24,15 @@ Die Seite hat zwei Bereiche:
 - **Aktiv**: die Regeln, nach denen Ava gerade kontiert. Pro Zeile stehen **Geschäftspartner**, **Konto**, **BU**, **Treffer** und **Herkunft**. Die Herkunft ist entweder **DATEV** (aus der übernommenen Lerndatei) oder **Vorschlag** (von dir übernommen).
 - **Vorschläge**: Regeln, die Ava aus den bisherigen Buchungen des Mandanten ableitet. Die Spalte **Treffer** zeigt, wie viele Buchungen auf dieses Konto gingen, zum Beispiel `9/10`.
 
-Über das Suchfeld oben findest du einen Geschäftspartner schnell. Zu jedem Geschäftspartner zeigt Ava die **letzten Buchungen dieses Partners in DATEV**. Über **Beleg ansehen** öffnest du die Rechnung dazu.
+<Frame caption="Bereiche Aktiv und Vorschläge">
+  ![Lerndateien eines Mandanten mit einer aktiven Regel mit Herkunft Vorschlag und darunter vier Vorschlägen mit Konto, BU, Treffer und dem Button Übernehmen](/images/rechnungen/lerndateien-aktiv.png "Lerndateien eines Mandanten mit einer aktiven Regel mit Herkunft Vorschlag und darunter vier Vorschlägen mit Konto, BU, Treffer und dem Button Übernehmen")
+</Frame>
+
+Über das Suchfeld oben findest du einen Geschäftspartner schnell. Ein Klick auf die Zahl unter **Treffer** zeigt die **letzten Buchungen dieses Partners in DATEV** mit Datum, Beleg, Buchungstext, Betrag und Konto.
+
+<Frame caption="Letzte Buchungen eines Geschäftspartners">
+  ![Liste Letzte Buchungen dieses Partners in DATEV mit fünf Buchungen, alle auf demselben Konto](/images/rechnungen/lerndateien-letzte-buchungen.png "Liste Letzte Buchungen dieses Partners in DATEV mit fünf Buchungen, alle auf demselben Konto")
+</Frame>
 
 ## Vorschläge übernehmen
 
@@ -34,10 +40,14 @@ Ava schlägt eine Regel vor, wenn ein Geschäftspartner im laufenden und im vori
 
 <Steps>
   <Step title="Vorschlag prüfen">
-    Schau dir Konto, BU und Treffer an. Im Zweifel öffnest du bei den letzten Buchungen ein, zwei Belege.
+    Schau dir Konto, BU und Treffer an. Im Zweifel klickst du auf die Trefferzahl und schaust dir die letzten Buchungen an.
   </Step>
   <Step title="Übernehmen">
     Klicke beim Vorschlag auf **Übernehmen**. Passen alle Vorschläge, nimmst du **Alle übernehmen**.
+
+    <Frame caption="Vorschläge mit Übernehmen und Alle übernehmen">
+      ![Bereich Vorschläge mit fünf Geschäftspartnern, jeweils Konto, BU, Treffer und dem Button Übernehmen, oben rechts Alle übernehmen](/images/rechnungen/lerndateien-vorschlaege.png "Bereich Vorschläge mit fünf Geschäftspartnern, jeweils Konto, BU, Treffer und dem Button Übernehmen, oben rechts Alle übernehmen")
+    </Frame>
   </Step>
 </Steps>
 
@@ -47,7 +57,7 @@ Ava schlägt eine Regel vor, wenn ein Geschäftspartner im laufenden und im vori
 
 Neue Vorschläge zeigt Ava mit einer Zahl neben **Lerndateien** in der Seitenleiste an.
 
-Eine Regel, die nicht mehr passt, nimmst du über **Entfernen** heraus. Danach kontiert wieder Ava selbst.
+Eine Regel, die nicht mehr passt, nimmst du über **Entfernen** heraus. Danach kontiert wieder Ava selbst, und der Geschäftspartner taucht gegebenenfalls wieder unter **Vorschläge** auf.
 
 <AccordionGroup>
   <Accordion title="Wie erkennt Ava den Geschäftspartner?">
