@@ -45,6 +45,10 @@ Nicht übernommen werden:
 - Weitere Buchungsvorschläge eines Eintrags. Ava nimmt nur den ersten.
 - Doppelte Namen. Ava nimmt den ersten Eintrag.
 
+Das Kennzeichen **Unsicher** aus DATEV berücksichtigt Ava nicht. Auch solche Einträge werden zu aktiven Regeln.
+
+{/* TODO Lora: Sobald atlas PR #3632 (TEC-3578) released ist, ändern: Einträge mit Kennzeichen Unsicher und Einträge mit mehreren Buchungsvorschlägen (Aufteilung) übernimmt Ava nicht. Den Satz oben zu „nur den ersten“ und den Absatz zu Unsicher dann ersetzen. */}
+
 Die Übernahme passiert **einmal pro Mandant**. Ist DATEV beim ersten Öffnen nicht erreichbar, holt Ava sie beim nächsten Öffnen nach.
 
 <Warning>
@@ -91,6 +95,18 @@ Als BU-Schlüssel schlägt Ava den vor, der auf diesem Sachkonto am häufigsten 
 Passt eine Regel nicht mehr, klicke bei ihr auf **Entfernen**. Ava kontiert diesen Geschäftspartner dann wieder selbst. Erfüllt er die Bedingungen oben, erscheint er wieder unter **Vorschläge**.
 
 <AccordionGroup>
+  <Accordion title="Woher kommen die Einträge?">
+    Die Spalte **Herkunft** sagt es. **DATEV** heißt: aus der Lerndatei in DATEV kopiert, beim ersten Öffnen. **Vorschlag** heißt: aus den bisherigen Buchungen des Mandanten abgeleitet und von jemandem in der Kanzlei übernommen. Über die Zahl unter **Treffer** siehst du die Buchungen, auf denen ein Vorschlag beruht, mit Buchungstext und Sachkonto.
+  </Accordion>
+
+  <Accordion title="Wo lösche ich einen Eintrag, in DATEV oder in Ava?">
+    In Ava, über **Entfernen** bei der Regel. Ava liest die DATEV-Lerndatei nur einmal. Löschst du danach einen Eintrag in DATEV, bleibt die Regel in Ava aktiv.
+  </Accordion>
+
+  <Accordion title="In DATEV war ein Eintrag als Unsicher gekennzeichnet">
+    Ava hat ihn trotzdem als aktive Regel übernommen, etwa wenn die Rechnung früher von Hand aufgeteilt oder der Buchungstext angepasst wurde. Brauchst du die Regel nicht, nimm sie in Ava über **Entfernen** heraus.
+  </Accordion>
+
   <Accordion title="„Lerndateien konnten nicht geladen werden“ oder „DATEV-Lerndatei gerade nicht erreichbar“">
     DATEV war nicht erreichbar. Lade die Seite später neu. Die Übernahme aus DATEV holt Ava dann nach.
   </Accordion>
