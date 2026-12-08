@@ -14,7 +14,7 @@ Gehe in der Seitenleiste zu **Buchhaltung → 2 Eingangsrechnung**. Oben stehen 
 
 ## Wie die Liste aufgebaut ist
 
-Die Rechnungen sind nach **Kreditor** gruppiert. Im Gruppenkopf stehen Kreditorenname, Kreditorenkonto, Anzahl der Belege und die Summe, etwa `Framer B.V. · 70012 · 3 Belege · 101,15 €`. Bereits übertragene Gruppen starten zugeklappt. Über **Alle einklappen** oben rechts räumst du die ganze Liste zusammen.
+Die Rechnungen sind nach **Kreditor** gruppiert. Im Gruppenkopf stehen Kreditorenname, Kreditorenkonto, Anzahl der Belege und die Summe, etwa `Framer B.V. · 70012 · 3 Belege · 101,15 €`. Bereits übertragene Gruppen starten zugeklappt. Über **Alle einklappen** oben rechts räumst du die ganze Liste zusammen. Mit der Schaltfläche **Kreditor** daneben sortierst du die Gruppen alphabetisch: Der erste Klick sortiert A–Z, der zweite Z–A. Die Gruppe **Ohne Kreditor** steht immer am Ende. In den Ausgangsrechnungen heißt die Schaltfläche **Debitor**.
 
 Pro Zeile siehst du Betrag, Buchungszeilen, Belegfeld 1, Belegdatum, Leistungsdatum und **KI-Hinweise**. Die Buchungszeilen stehen als Badge `4964 · BU 401`. Ein `+1` daneben heißt: es gibt weitere Zeilen. Fahr mit der Maus über das Badge, dann siehst du alle Zeilen mit Konto, BU-Schlüssel, Betrag und Leistungsdatum, ohne den Beleg zu öffnen.
 
@@ -24,7 +24,9 @@ Die Spalte **KI-Hinweise** zeigt bis zu zwei Tags, warum die KI den Beleg nicht 
 - **Gelb:** Der Hinweis hat den Beleg auf **Zur Prüfung** gesetzt.
 - **Grau:** Die KI hat etwas erkannt und schon passend gebucht, etwa **Skonto**, **§13b UStG** oder **Bewirtung**. Hier musst du nichts korrigieren.
 
-Die Tags sperren keine Freigabe. Sie zeigen dir nur, worauf du schauen sollst. Solange du keine Spalte sortierst, stehen die Kreditoren mit den meisten Belegen oben und innerhalb einer Gruppe die Belege mit den dringendsten Hinweisen zuerst.
+Die Tags sperren keine Freigabe. Sie zeigen dir nur, worauf du schauen sollst. Solange du nicht nach **Kreditor** sortierst, stehen die Kreditoren mit den meisten Belegen oben und innerhalb einer Gruppe die Belege mit den dringendsten Hinweisen zuerst.
+
+{/* TODO Screenshot: Kopfbereich der gruppierten Liste mit den Schaltflächen Kreditor (Sortierung A–Z aktiv) und Alle einklappen (Testmandant 45000, Eingangsrechnung) -> images/rechnungen/kreditor-sortieren.png */}
 
 <Frame caption="Spalte KI-Hinweise in der gruppierten Belegliste">
   ![Aufgeklappte Kreditorengruppe mit Tags in der Spalte KI-Hinweise: rot Keine Rechnung, gelb Ohne Historie und Pflichtangabe fehlt, grau Bewirtung, dazu Zähler wie +3](/images/rechnungen/eingangsrechnungen-ki-hinweise.png "Aufgeklappte Kreditorengruppe mit Tags in der Spalte KI-Hinweise: rot Keine Rechnung, gelb Ohne Historie und Pflichtangabe fehlt, grau Bewirtung, dazu Zähler wie +3")
