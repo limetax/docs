@@ -29,7 +29,9 @@ Ist sich die App nicht sicher genug, verknüpft sie keine Rechnung. Den Grund f�
 
 Berücksichtigt werden Rechnungen, die schon freigegeben oder übermittelt sind. Rechnungen, die noch kontiert werden, zeigt die Spalte **Zuordnung** als „Rechnung wird verarbeitet“.
 
-{/* TODO Screenshot: Detailansicht einer Transaktion mit verknüpfter Rechnung und aufgeklappter KI-Einschätzung -> images/bank/matching-ki-einschaetzung.png */}
+<Frame caption="Die KI-Einschätzung begründet die Zuordnung">
+  ![KI-Einschätzung einer Transaktion: Rechnungsnummer im Verwendungszweck, gleicher Betrag, passender Lieferant und Datum](/images/bank/matching-ki-einschaetzung.png "KI-Einschätzung einer Transaktion: Rechnungsnummer im Verwendungszweck, gleicher Betrag, passender Lieferant und Datum")
+</Frame>
 
 ## Wo du genauer hinschaust
 
@@ -39,7 +41,7 @@ Das Matching ist ein Vorschlag, keine Garantie. Prüf besonders:
 - **Teilzahlungen und Skonto.** Weicht die Zahlung vom Rechnungsbetrag ab, braucht es eine Ausgleichsbuchung. Die Detailansicht zeigt dann **Ausgleich erforderlich**.
 - **Sammelüberweisungen.** Eine Transaktion wird mit höchstens einer Rechnung verknüpft. Zahlt der Mandant mehrere Rechnungen mit einer Überweisung, teilst du den Buchungssatz von Hand auf, siehe [Transaktionen prüfen und freigeben](/bank/transaktionen-freigeben).
 
-Eine falsche Zuordnung korrigierst du mit **Verknüpfung lösen** und **Rechnung verknüpfen**. Jede Rechnung kann nur mit einer Transaktion verknüpft sein.
+Eine falsche Zuordnung korrigierst du im Reiter **Rechnung** der Detailansicht: **Verknüpfung lösen**, dann unter **Rechnung verknüpfen** die richtige Rechnung suchen. Jede Rechnung kann nur mit einer Transaktion verknüpft sein.
 
 <Note>
   Nach der Übermittlung an DATEV ist eine Bankbuchung abgeschlossen und wird nicht mehr neu gematcht. Was danach noch auf den durchlaufenden Posten steht, klärst du in DATEV Kanzlei-Rechnungswesen.

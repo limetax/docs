@@ -12,7 +12,9 @@ Die Zahl neben **Transaktionen** zeigt, wie viele Umsätze noch offen sind.
 
 Die Liste zeigt pro Umsatz Status, **Datum**, **Betrag**, **Konto**, **Gegenpartei**, **Verwendungszweck** und **Zuordnung**. Oben filterst du über **Alle Konten** nach Finanzkonto und über **Alle Zeiträume** nach Zeitraum. Über **Suchen…** findest du einzelne Umsätze.
 
-{/* TODO Screenshot: Seite Transaktionen im Testmandanten mit gemischten Zuordnungen (Rechnung verknüpft, Durchlaufende Posten, Noch nicht zugeordnet) -> images/bank/transaktionen-liste.png */}
+<Frame caption="Transaktionsliste mit zugeordneten Rechnungen und durchlaufenden Posten">
+  ![Transaktionsliste mit fünf Kartenumsätzen, drei davon einer Rechnung zugeordnet, zwei auf Durchlaufende Posten 1590](/images/bank/transaktionen-liste.png "Transaktionsliste mit fünf Kartenumsätzen, drei davon einer Rechnung zugeordnet, zwei auf Durchlaufende Posten 1590")
+</Frame>
 
 Die Spalte **Zuordnung** sagt dir, wie die App den Umsatz eingeordnet hat:
 
@@ -29,15 +31,17 @@ Die Spalte **Zuordnung** sagt dir, wie die App den Umsatz eingeordnet hat:
 
 <Steps>
   <Step title="Transaktion öffnen">
-    Klicke auf eine Zeile. Rechts öffnet sich die Detailansicht mit **Transaktionsdaten**, der **KI-Einschätzung** und dem **Buchungssatz**.
+    Klicke auf eine Zeile. Links siehst du die verknüpfte Rechnung, rechts im Reiter **Details** die **KI-Einschätzung** und den **Buchungssatz**.
 
-    {/* TODO Screenshot: Detailansicht einer Transaktion mit verknüpfter Rechnung, KI-Einschätzung und Buchungssatz -> images/bank/transaktion-detail.png */}
+    <Frame caption="Detailansicht einer Transaktion mit verknüpfter Rechnung">
+      ![Detailansicht mit der Rechnung links und rechts der KI-Einschätzung, dem Buchungssatz gegen den Kreditor und dem Button Freigeben](/images/bank/transaktion-detail.png "Detailansicht mit der Rechnung links und rechts der KI-Einschätzung, dem Buchungssatz gegen den Kreditor und dem Button Freigeben")
+    </Frame>
   </Step>
   <Step title="Zuordnung prüfen">
-    Unter **KI-Einschätzung** steht, warum die App diese Rechnung gewählt hat. Passt sie nicht, klicke auf **Verknüpfung lösen** und dann auf **Rechnung verknüpfen**. Du suchst nach Lieferant oder Rechnungs-Nr. Mit **Alle offenen Rechnungen anzeigen** siehst du auch Rechnungen mit abweichendem Betrag.
+    Unter **KI-Einschätzung** steht, warum die App diese Rechnung gewählt hat. Passt sie nicht, wechsle in den Reiter **Rechnung**, löse die Verknüpfung mit **Verknüpfung lösen** und such unter **Rechnung verknüpfen** nach Lieferant oder Rechnungs-Nr. Mit **Alle offenen Rechnungen anzeigen** siehst du auch Rechnungen mit abweichendem Betrag.
   </Step>
   <Step title="Buchungssatz prüfen">
-    Prüf Gegenkonto, BU-Schlüssel, Buchungstext und **Belegfeld 1 (Re-Nr.)**. Über **Buchung hinzufügen** ergänzt du weitere Zeilen. Die **Differenz** muss am Ende „ausgeglichen“ zeigen.
+    Prüf Gegenkonto, BU-Schlüssel, Buchungstext und **Belegfeld 1 (Re-Nr.)**. Über **Buchung hinzufügen** ergänzt du weitere Zeilen. Die **Differenz** muss am Ende 0,00 € zeigen.
   </Step>
   <Step title="Freigeben">
     Klicke auf **Freigeben**. Mit **Transaktion wechseln** gehst du zur nächsten.
