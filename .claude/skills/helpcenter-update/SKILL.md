@@ -22,7 +22,6 @@ Dieser Skill hat drei Modi. Lies zuerst `AGENTS.md` im Repo-Root: Das ist die ve
 - **Nur dokumentieren, was live und abgenommen ist.** Grundlage ist ein Release in *Atlas - Production*, nicht Staging. Steht das Ticket trotzdem noch auf einem offenen Status (z. B. „To Test“) oder sagen die Kommentare, dass es auf Production noch nicht getestet ist: nur Zusammenfassung plus Frage an Lora, kein PR.
 - **Ticketnummer immer in Branch und Commit.** Branch `helpcenter/tec-XXXX-…`, Commit-Nachricht mit `TEC-XXXX`. Nur so findet der nächste Lauf, was schon dokumentiert ist.
 - **Bereiche ohne Seite bleiben ohne Seite.** Aufträge, Lohn, BWA, Angebote und Verträge, Mandantenportal, Nutzerverwaltung und ähnliche Bereiche haben bewusst keine Helpcenter-Seite. Lege dafür keine neue Seite an. Erwähne sie nur in der Zusammenfassung.
-- **Gruppe Bank (`bank/`) vorerst nicht ändern.** Dort ändert sich gerade viel. Relevante Tickets nur in der Zusammenfassung aufführen.
 - **Keine Passwörter eingeben.** Für Screenshots meldet sich Lora selbst an.
 - **Unsicherheit nicht überspielen.** Was du aus Ticket und Code nicht sicher ablesen kannst, kommt als `{/* TODO Lora: … */}`-Kommentar an die Stelle und als Frage in den PR.
 

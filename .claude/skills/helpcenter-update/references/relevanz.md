@@ -20,7 +20,6 @@ Leitfrage: **Sieht oder bedient eine Kanzlei nach diesem Release etwas anders in
 ## Nur in die Zusammenfassung
 
 - Bereiche ohne Helpcenter-Seite (bewusst so entschieden): Aufträge, Lohn, BWA, Angebote und Verträge, Dokumentübersetzung, PDF-Tabellen, Meldungen, Mandantenportal, Nutzerverwaltung.
-- Alles in der Gruppe Bank (`bank/`), bis Lora die Sperre aufhebt.
 - Fälle, in denen du nicht sicher entscheiden kannst. Schreib dazu, was dir fehlt.
 
 ## Hinweise zum Lesen der Tickets

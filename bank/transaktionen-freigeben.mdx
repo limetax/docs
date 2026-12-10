@@ -1,0 +1,88 @@
+---
+title: "Transaktionen prüfen und freigeben"
+sidebarTitle: "Transaktionen freigeben"
+description: "Für jeden Bankumsatz schlägt die Limetax App eine Buchung vor. Du prüfst sie unter Transaktionen, korrigierst bei Bedarf und gibst sie für den Buchungsstapel frei."
+---
+
+Für jeden importierten Umsatz schlägt die Limetax App eine Buchung vor. Keine davon geht automatisch an DATEV: Du prüfst jeden Vorschlag unter **Buchhaltung → 5 Transaktionen** und gibst ihn frei. Erst freigegebene Buchungen gehen mit dem nächsten [Buchungsstapel](/export/stapel-uebertragen) an DATEV.
+
+Die Zahl neben **Transaktionen** zeigt, wie viele Umsätze noch offen sind.
+
+## Die Transaktionsliste
+
+Die Liste zeigt pro Umsatz Status, **Datum**, **Betrag**, **Konto**, **Gegenpartei**, **Verwendungszweck** und **Zuordnung**. Oben filterst du über **Alle Konten** nach Finanzkonto und über **Alle Zeiträume** nach Zeitraum. Über **Suchen…** findest du einzelne Umsätze.
+
+<Frame caption="Transaktionsliste mit zugeordneten Rechnungen und durchlaufenden Posten">
+  ![Transaktionsliste mit fünf Kartenumsätzen, drei davon einer Rechnung zugeordnet, zwei auf Durchlaufende Posten 1590](/images/bank/transaktionen-liste.png "Transaktionsliste mit fünf Kartenumsätzen, drei davon einer Rechnung zugeordnet, zwei auf Durchlaufende Posten 1590")
+</Frame>
+
+Die Spalte **Zuordnung** sagt dir, wie die App den Umsatz eingeordnet hat:
+
+| Zuordnung | Bedeutung |
+| --- | --- |
+| Rechnung, z. B. Lieferant und Rechnungs-Nr. | Die App hat eine passende Rechnung gefunden. Gebucht wird gegen den Kreditor oder Debitor. |
+| **Durchlaufende Posten** | Keine passende Rechnung gefunden. Gebucht wird auf 1590 (SKR 03) bzw. 1370 (SKR 04), siehe [Durchlaufende Posten](/bank/durchlaufende-posten). |
+| **Noch nicht zugeordnet** | Die App ist mit dem Umsatz noch nicht fertig. |
+| **Rechnung wird verarbeitet** | Die passende Rechnung ist da, aber noch nicht fertig kontiert. |
+| **Beleg verknüpft, Buchung ausstehend** | Ein Beleg ist verknüpft, der Buchungsvorschlag folgt. |
+| **Beleg nicht vorhanden** | Der Mandant hat im Mandantenportal gemeldet, dass er keinen Beleg hat. |
+
+## Eine Transaktion prüfen
+
+<Steps>
+  <Step title="Transaktion öffnen">
+    Klicke auf eine Zeile. Links siehst du die verknüpfte Rechnung, rechts im Reiter **Details** die **KI-Einschätzung** und den **Buchungssatz**.
+
+    <Frame caption="Detailansicht einer Transaktion mit verknüpfter Rechnung">
+      ![Detailansicht mit der Rechnung links und rechts der KI-Einschätzung, dem Buchungssatz gegen den Kreditor und dem Button Freigeben](/images/bank/transaktion-detail.png "Detailansicht mit der Rechnung links und rechts der KI-Einschätzung, dem Buchungssatz gegen den Kreditor und dem Button Freigeben")
+    </Frame>
+  </Step>
+  <Step title="Zuordnung prüfen">
+    Unter **KI-Einschätzung** steht, warum die App diese Rechnung gewählt hat. Passt sie nicht, wechsle in den Reiter **Rechnung**, löse die Verknüpfung mit **Verknüpfung lösen** und such unter **Rechnung verknüpfen** nach Lieferant oder Rechnungs-Nr. Mit **Alle offenen Rechnungen anzeigen** siehst du auch Rechnungen mit abweichendem Betrag.
+  </Step>
+  <Step title="Buchungssatz prüfen">
+    Prüf Gegenkonto, BU-Schlüssel, Buchungstext und **Belegfeld 1 (Re-Nr.)**. Über **Buchung hinzufügen** ergänzt du weitere Zeilen. Die **Differenz** muss am Ende 0,00 € zeigen.
+  </Step>
+  <Step title="Freigeben">
+    Klicke auf **Freigeben**. Mit **Transaktion wechseln** gehst du zur nächsten.
+  </Step>
+</Steps>
+
+<Check>
+  Die Transaktion verschwindet aus den offenen Umsätzen und erscheint beim nächsten Übertragen unter **6 Stapel → ReWe**.
+</Check>
+
+## Viele Transaktionen auf einmal freigeben
+
+Hast du die Vorschläge geprüft, markier die Transaktionen über die Checkboxen, oder über die Checkbox im Tabellenkopf alle freigebbaren. Klicke dann auf **Buchungen freigeben**.
+
+## Sonderfälle
+
+<AccordionGroup>
+  <Accordion title="Zahlung weicht vom Rechnungsbetrag ab (Skonto, Kursdifferenz)">
+    Zeigt die Detailansicht **Ausgleich erforderlich**, klicke auf **Ausgleich erstellen**. Wähl den **Ausgleichsgrund** (Skonto, Kursdifferenz oder Sonstige) und das Sachkonto, auf das der **Restbetrag** gebucht wird.
+  </Accordion>
+  <Accordion title="Eine Zahlung für mehrere Rechnungen (Sammelüberweisung)">
+    Eine Transaktion lässt sich nur mit einer Rechnung verknüpfen. Für eine Sammelüberweisung bearbeitest du den Buchungssatz: Über **Buchung hinzufügen** legst du pro Rechnung eine Zeile gegen den jeweiligen Kreditor an, bis die Differenz ausgeglichen ist.
+  </Accordion>
+  <Accordion title="Umsatz in Fremdwährung">
+    Die App rechnet mit dem EUR-Betrag laut Kontoauszug, sonst mit dem EZB-Kurs des Buchungsdatums. Die Fremdwährungsgebühr bucht sie als eigene Zeile. Steht „Kein EZB-Kurs … nicht in EUR umgerechnet“, kannst du die Transaktion erst freigeben, wenn ein EUR-Betrag vorliegt.
+
+    {/* TODO Lora: Was soll die Kanzlei in dem Fall tun? Im Code blockiert der fehlende EUR-Betrag die Freigabe, ein Feld zum Eintragen habe ich nicht gefunden. */}
+  </Accordion>
+  <Accordion title="Hinweis: Kein Sachkonto verknüpft">
+    Für das Finanzkonto fehlt das Sachkonto, deshalb gibt es keine Vorschläge. Klicke auf **Sachkonto verknüpfen**, siehe [Finanzkonten anlegen](/bank/finanzkonten-anlegen).
+  </Accordion>
+</AccordionGroup>
+
+Übermittelte Buchungen kannst du in Limetax nicht mehr ändern. Korrekturen danach machst du in DATEV Kanzlei-Rechnungswesen.
+
+<Columns cols={2}>
+  <Card title="Matching" icon="link" href="/bank/matching">
+    Wie die App Zahlung und Rechnung zusammenbringt.
+  </Card>
+
+  <Card title="Durchlaufende Posten" icon="shuffle" href="/bank/durchlaufende-posten">
+    Was mit Umsätzen ohne Rechnung passiert.
+  </Card>
+</Columns>

@@ -1,53 +1,57 @@
 ---
-title: "Welche Konten in Limetax und welche in DATEV gebucht werden"
+title: "Welche Bankkonten in Limetax und welche in DATEV gebucht werden"
 sidebarTitle: "Welche Konten wo buchen"
-description: "Die wichtigste Grundregel vor dem ersten Bankimport — sonst entstehen Doppelbuchungen, die später aufwändig storniert werden müssen."
+description: "Jedes Bank- und Zahlungskonto wird genau an einer Stelle gebucht: in der Limetax App oder in DATEV. Wer das vor dem ersten Import klärt, vermeidet Doppelbuchungen."
 ---
 
-Bevor du in einem Mandanten das erste Finanzkonto anlegst und den ersten Bankumsatz importierst, muss eine Grundregel geklärt sein: welche Bankkonten und Zahlungskonten laufen über Limetax, welche laufen weiter über DATEV. Wenn diese Trennung nicht sitzt, buchst du dieselben Umsätze zweimal — einmal in Limetax, einmal in DATEV — und die Bereinigung im Kanzlei-Rechnungswesen ist deutlich schmerzhafter als die einmalige Klärung vorne.
+Jedes Konto des Mandanten wird an genau einer Stelle gebucht: entweder in der Limetax App oder weiter in DATEV Kanzlei-Rechnungswesen. Die Trennung gilt pro Konto, nicht pro Mandant. Ein Mandant kann also ein Bankkonto in DATEV und eine Kreditkarte in Limetax haben.
 
-## Die Regel
+## Was die Limetax App bucht
 
-In Limetax buchst du **nur Konten, deren Umsätze als Datei ankommen** — CSV, Excel oder PDF, entweder als Upload oder über den QR-Sync eines Vorsystems.
+Für jedes Finanzkonto schlägt die App die Buchung des Umsatzes vor, du prüfst und gibst frei, und die Buchungen gehen mit dem Buchungsstapel an DATEV. Die Umsätze kommen auf diesen Wegen in die App:
 
-**Konkret in Limetax:**
+- **Kontoauszug als Datei:** PDF, Bild, CSV, MT940 oder CAMT, hochgeladen unter **Belege importieren** oder aus dem Belegeingang von DATEV Unternehmen online (DUO). Typisch für Kreditkarten, PayPal und Kassenberichte.
+- **DATEV Bank online:** Ist für ein Bankkonto der automatische Abruf an, holt der nächtliche Lauf dessen Umsätze aus DATEV Bank online. Siehe [Umsätze importieren](/bank/umsaetze-importieren).
+- **Vorsystem-Import:** Bei einem ZIP-Export aus Moss, sevDesk oder Lexware übernimmt die App die Buchungen auf Geldkonten als Bankbuchungen. Siehe [Vorsysteme](/belege/vorsysteme).
 
-- Kreditkarten mit Datei-Abrechnung (AMEX, Visa Business, sofern per PDF ausgeliefert).
-- Ausgabenmanagement-Systeme mit Datei-Export (Moss, Pleo, Ramp).
-- PayPal, wenn die Abrechnung per Datei kommt (Monatsauszug PDF).
-- Kassen (Bar, Registrierkasse), wenn Kassenberichte hochgeladen werden.
-- Alle anderen Datei-basierten Zahlungskonten (bar geführte Auslagenkasse, virtuelle Wallets).
+## Was in DATEV bleibt
 
-**Konkret in DATEV, nicht in Limetax:**
+Bankkonten, deren Umsätze schon direkt in DATEV Kanzlei-Rechnungswesen gebucht werden, etwa über die automatische Übernahme der Bankumsätze aus dem DATEV-Rechenzentrum, bucht ihr weiter in DATEV. Für diese Konten schaltest du in Limetax den Abruf aus DATEV Bank online nicht ein und lädst auch keine Kontoauszüge hoch.
 
-- Geschäftskonto über **RZ-Bankinfo** (DATEV-Bankanbindung mit HBCI/FinTS).
-- Bankkonten, die über **DATEV Unternehmen Online** an DATEV übergeben werden.
-- Kreditkarten, die über DATEV direkt angebunden sind.
+{/* TODO Lora: Bitte mit dem Produktteam bestätigen, wie die Abgrenzung heute gedacht ist. Laut Code holt Limetax Bankkonten per DATEV Bank online ab und bucht sie selbst (Sequenz „BK“ im Buchungsstapel). Die alte Regel „RZ-Bankinfo und DUO-Bankkonten nur in DATEV“ gilt so nicht mehr. Offen: Gibt es eine Empfehlung, welche Bankkonten die Kanzlei in Limetax umstellen soll? */}
 
-## Warum
+<Warning>
+  Wird dasselbe Konto in Limetax und in DATEV gebucht, stehen alle Umsätze doppelt im Kanzlei-Rechnungswesen. Das fällt meist erst bei der Kontenabstimmung auf, und bereits übertragene Buchungen musst du dann in DATEV stornieren.
+</Warning>
 
-Bei RZ-Bankinfo und DUO-Bankanbindungen fließen die Umsätze automatisch aus der Bank nach DATEV Kanzlei-Rechnungswesen — meist mehrmals pro Tag. Wenn du dieselben Umsätze zusätzlich als Datei nach Limetax lädst und den Buchungsstapel exportierst, stehen sie zweimal in DATEV. Das fällt oft erst bei der Kontenabstimmung am Monatsende auf — und dann ist Stornoarbeit fällig, weil du in Limetax freigegebene, in DATEV festgeschriebene Buchungen wieder zurückrollen musst.
+## So legst du es pro Mandant fest
 
-Der umgekehrte Fall — ein Datei-Konto in DATEV statt in Limetax buchen — ist weniger schlimm, aber unpraktisch: du verlierst den Vorteil der automatischen Kontierung durch Limetax und arbeitest doppelt.
+<Steps>
+  <Step title="Konten durchgehen">
+    Liste alle Bankkonten, Kreditkarten, PayPal-Konten und Kassen des Mandanten auf und entscheide pro Konto: Limetax oder DATEV.
+  </Step>
+  <Step title="Entscheidung in der Notiz festhalten">
+    Trag das Ergebnis in die [Notiz in den Stammdaten](/stammdaten/stammdaten-und-notiz) ein, zum Beispiel: „Sparkasse Geschäftskonto in DATEV, AMEX und PayPal in Limetax.“ So muss niemand im Team es zweimal herausfinden.
+  </Step>
+  <Step title="Finanzkonten einrichten">
+    Leg für die Limetax-Konten die [Finanzkonten](/bank/finanzkonten-anlegen) an und verknüpf jeweils das Sachkonto.
+  </Step>
+</Steps>
 
-## In der Praxis
+<Check>
+  Jedes Konto des Mandanten steht in der Notiz mit genau einem Ort: Limetax oder DATEV.
+</Check>
 
-Beim Onboarding eines neuen Mandanten geh die Konten einmal durch: Welche laufen wo? Trag das Ergebnis in die [Notiz in den Stammdaten](/stammdaten/stammdaten-und-notiz) ein. Dann muss niemand im Team es zweimal herausfinden — und wenn irgendwann jemand fragt „Warum ist das AMEX-Konto in Limetax und die Sparkasse nicht?", steht die Antwort schon da.
+## Wenn ein Konto doch doppelt läuft
 
-<Note>
-  Ein häufiger Fall aus der Praxis: der Mandant hat mehrere Karten, eine läuft über die Bank-Anbindung, eine über eine Datei. Kein Grund zur Panik — beide dürfen parallel existieren, du buchst nur die Datei-Karte in Limetax und lässt die andere in DATEV. Die Trennung ist pro Konto, nicht pro Mandant.
-</Note>
-
-## Was passiert, wenn die Regel nicht sitzt
-
-Wenn im ersten Monat versehentlich ein DUO-Konto in Limetax importiert wird, siehst du das spätestens beim Übertragen des Stapels: die Zusammenfassung zeigt Beträge, die dir bekannt vorkommen, weil sie schon in DATEV stehen. Übertrag den Stapel in dem Fall **nicht**. Lösch die Datei-Zeilen aus dem Limetax-Import (oder setz die betroffenen Belege auf Manuell) und beginn den Bankteil des Monats für dieses Konto neu.
+Hast du Umsätze eines DATEV-Kontos versehentlich in Limetax importiert, gib die Buchungen **nicht** frei. Öffne unter **Belege importieren** den Import, wähl beim Kontoauszug **Weitere Aktionen → Nicht verwenden**, und seine Umsätze verschwinden aus der Transaktionsliste. Sind schon Buchungen an DATEV übermittelt, geht das nicht mehr. Dann korrigierst du sie in DATEV Kanzlei-Rechnungswesen.
 
 <Columns cols={2}>
   <Card title="Finanzkonten anlegen" icon="plus" href="/bank/finanzkonten-anlegen">
-    Wenn die Regel klar ist: die Finanzkonten anlegen.
+    Wenn die Aufteilung klar ist: die Finanzkonten einrichten.
   </Card>
 
   <Card title="Umsätze importieren" icon="file-import" href="/bank/umsaetze-importieren">
-    Wie die Datei-Umsätze in die App kommen.
+    Wie die Umsätze in die App kommen.
   </Card>
 </Columns>
