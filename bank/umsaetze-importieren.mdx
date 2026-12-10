@@ -1,62 +1,80 @@
 ---
-title: "Kartenabrechnungen und Kontoauszüge in Limetax importieren"
+title: "Bankumsätze und Kontoauszüge in Limetax importieren"
 sidebarTitle: "Umsätze importieren"
-description: "Wie du die Umsätze der Datei-Konten in die App bringst — über den Import aus DUO oder manuell — und wie du die Vollständigkeit prüfst."
+description: "Wie Bankumsätze in die Limetax App kommen, per Abruf aus DATEV Bank online oder als Kontoauszug, und wie du einen Auszug vor der Übernahme prüfst."
 ---
 
-Wenn die [Finanzkonten](/bank/finanzkonten-anlegen) angelegt sind, geht es um die eigentlichen Umsätze: die monatlichen Kartenabrechnungen, die PayPal-Auszüge, die Kassenberichte. Es gibt zwei Wege, wie sie in Limetax landen, und beide führen ans selbe Ziel — die Umsätze erscheinen in der Transaktionsliste, bereit fürs [Matching](/bank/matching) mit den bereits gebuchten Belegen.
+Bankumsätze kommen auf zwei Hauptwegen in die Limetax App: automatisch per Abruf aus DATEV Bank online oder als Kontoauszug, den du hochlädst oder der aus DATEV Unternehmen online (DUO) kommt. Danach stehen die Umsätze unter **Buchhaltung → 5 Transaktionen** und werden dort [gebucht und freigegeben](/bank/transaktionen-freigeben).
 
-Der Bereich für alles rund um Transaktionen und Bank liegt unter **Buchhaltung → 5 Transaktionen**. Vor dem Matching arbeitest du immer erst die Import-Seite ab, damit du sicher bist, dass die Umsätze vollständig sind.
+Voraussetzung ist ein [Finanzkonto](/bank/finanzkonten-anlegen) mit verknüpftem Sachkonto.
 
-## Weg 1 — Import aus DUO (Standard)
+## Abruf aus DATEV Bank online
 
-Der [Import aus DUO](/belege/duo-import) holt neben den Belegen auch die im Belegeingang liegenden Abrechnungen (Kartenauszüge als PDF, Moss-Monatsauszüge) und legt sie im Importer unter **Sonstiges** ab. Das passiert im nächtlichen Lauf oder wenn du den Import von Hand anstößt. Beim Import wird jeder Auszug automatisch dem passenden **Finanzkonto** zugeordnet — vorausgesetzt, das Konto ist im Namen erkennbar (Kartennummer, Inhaber).
+Für Bankkonten, die in DATEV Bank online geführt werden, holt der nächtliche Lauf die Umsätze automatisch ab. Du schaltest das pro Mandant ein:
 
-{/* TODO Lora: Geprüft wurde nur, dass der SmartLogin-Agent durch den Import aus DUO ersetzt ist. Ob die Abrechnungen dabei weiter unter Sonstiges landen und dem Finanzkonto zugeordnet werden, bitte in der App bestätigen. */}
+<Steps>
+  <Step title="Einstellung öffnen">
+    Öffne beim Mandanten **Stammdaten** und geh zur Karte **Automatischer Bankumsatz-Abruf**.
+  </Step>
+  <Step title="Abruf einschalten">
+    Schalte **Automatischer Abruf** ein. Darunter erscheinen die Bankkonten aus Bank online, jedes mit eigenem Schalter. Schalte nur die Konten ein, die in Limetax gebucht werden, siehe [Welche Konten wo](/bank/welche-konten-wo).
 
-<Frame caption="Importer mit dem Bereich Sonstiges">
-  ![Importbildschirm mit dem Bereich Sonstiges für Kartenabrechnungen](/images/bank/importer-sonstiges.png)
-</Frame>
+    {/* TODO Screenshot: Karte Automatischer Bankumsatz-Abruf in den Stammdaten mit eingeschaltetem Abruf und Kontoliste -> images/bank/bank-online-abruf.png */}
+  </Step>
+</Steps>
 
-Danach erscheinen die Abrechnungen unter **Transaktionen** und du kannst sie öffnen.
+<Check>
+  Pro Konto steht nach dem ersten Lauf „Umsätze bis …“ mit dem Datum des letzten abgerufenen Umsatzes.
+</Check>
 
-## Weg 2 — Manueller Upload
+Neue Bankkonten tauchen erst nach dem ersten nächtlichen Import in der Liste auf. Steht bei einem Konto **Letzter Abruf fehlgeschlagen** oder **In Bank online nicht gefunden**, prüf die Bankverbindung in DATEV.
 
-Wenn eine Umsatzdatei nicht über DUO kommt (Sparkassen-CSV, PayPal-Export als Excel, Moss-Export direkt aus dem Vorsystem), lädst du sie manuell hoch. In den Transaktionen findest du dafür einen Upload-Bereich.
+{/* TODO Lora: Der Abruf aus DATEV Bank online ist per Feature-Flag geschaltet. Bitte bestätigen, dass er für alle Kanzleien live ist, sonst Abschnitt einschränken. */}
 
-{/* TODO: Konkreten Klickpfad für den manuellen Upload von Chris ergänzen */}
+Mit dem zweiten Schalter **Belege automatisch anhängen** hängt der nächtliche Lauf eindeutig passende Belege in DATEV Bank online an die Umsätze an. Das funktioniert auch ohne den Abruf.
 
-Zieh die Datei rein oder klick den Bereich an und wähle sie aus. Wenn Limetax das Finanzkonto anhand des Dateinamens erkennt, ordnet es die Datei automatisch zu. Wenn nicht, wählst du das Finanzkonto im Dialog manuell.
+## Kontoauszug hochladen oder aus DUO übernehmen
 
-## Die Dokumentenansicht
+Für Kreditkarten, PayPal, Kassen und alle Konten ohne Bank online importierst du den Kontoauszug als Datei. Unterstützt sind PDF, Bilder, CSV sowie MT940 und CAMT (XML).
 
-Nach dem Import öffnest du das Dokument. Die Ansicht ist zweigeteilt: **links das Original-PDF** oder die CSV in Tabellenform, **rechts die Metadaten und die erkannten Transaktionen**.
+- **Aus DUO:** Kontoauszüge, die der Mandant in DUO als Belegtyp „Sonstiges“ ablegt, holt der [Import aus DUO](/belege/duo-import) mit.
+- **Selbst hochladen:** unter **Buchhaltung → 1 Belege importieren → Dateien hochladen**.
 
-<Frame caption="Dokumentenansicht mit PDF links und Transaktionen rechts">
-  ![Dokumentenansicht einer Kartenabrechnung mit PDF links und erkannten Transaktionen rechts](/images/bank/dokumentenansicht.png)
-</Frame>
+Die App erkennt den Kontoauszug, liest die Umsätze aus und ordnet ihn über IBAN, Kartennummer oder die **Referenz** des Finanzkontos zu. Unter **Import prüfen** findest du ihn in der Dokumentart **Banktransaktionen**.
 
-Oben rechts steht ein grüner oder gelber Hinweis: **Saldo stimmt** oder **Saldo weicht ab**. Diese Prüfsumme ist deine Sicherheit für den Import: Limetax nimmt den Anfangs- und Schlussbestand aus dem Auszug und prüft, ob die erkannten Transaktionen dazwischen aufgehen. Wenn ja: der Auszug ist vollständig eingelesen. Wenn nein: irgendwo fehlt eine Transaktion oder ein Betrag wurde falsch erkannt.
+## Kontoauszug prüfen
 
-Wenn der Saldo nicht stimmt, klick **Bearbeiten** und ergänze oder korrigiere die Zeilen, bis der Saldo passt.
+Braucht ein Auszug deine Entscheidung, steht er unter **Aktion erforderlich**. Öffne ihn: links siehst du das Original, rechts Finanzkonto, Saldo und die ausgelesenen Buchungen.
 
-## Das gelbe Warnsymbol vor dem Matching
+{/* TODO Screenshot: Geöffneter Kontoauszug unter Import prüfen, Original links, rechts Finanzkonto, Saldo und Buchungen -> images/bank/kontoauszug-pruefen.png */}
 
-Auf der Übersichtsseite der Dokumente kann neben einer Zeile ein gelbes Warnsymbol stehen. Zwei Ursachen — und beide arbeitest du **vor** dem Matching ab:
-
-- **Finanzkonto nicht zugeordnet.** Der Auszug ist da, aber Limetax weiß nicht, zu welchem Finanzkonto er gehört. Klick auf das Symbol, wähle das Konto oder leg es neu an (siehe [Finanzkonten anlegen](/bank/finanzkonten-anlegen)).
-- **Transaktionen nicht vollständig erkannt.** Der Saldo geht nicht auf. Öffne den Auszug, prüf, welche Zeilen fehlen, und ergänze sie über **Bearbeiten**.
+<AccordionGroup>
+  <Accordion title="Finanzkonto zuordnen">
+    Die App war sich bei der Zuordnung nicht sicher. Wähl unter **Welchem Finanzkonto gehört der Kontoauszug?** das Konto und klicke auf **Zuordnen & weiter**. Fehlt das Konto, leg es zuerst unter [Finanzkonten](/bank/finanzkonten-anlegen) an.
+  </Accordion>
+  <Accordion title="Saldo stimmt nicht überein">
+    Anfangssaldo plus ausgelesene Buchungen ergeben nicht den Schlusssaldo laut Kontoauszug. Meist fehlt eine Zeile oder ein Betrag wurde falsch gelesen. Klicke auf **Korrigieren**, ergänze oder berichtige die Buchungen oder über **Saldo bearbeiten** die Salden, bis „Saldo stimmt überein“ erscheint. Dann **Abschließen & weiter**. Nur wenn du die Abweichung bewusst hinnimmst: **Differenz akzeptieren & weiter**.
+  </Accordion>
+  <Accordion title="Überschneidung prüfen">
+    Der Auszug deckt einen Zeitraum ab, für den schon Umsätze importiert sind. Klicke auf **Überschneidungen prüfen**. Umsätze mit gleichem Datum und Betrag sind als **Mögliches Duplikat** markiert. Wähl nur die neuen Umsätze aus und klicke auf **Ausgewählte Umsätze importieren**.
+  </Accordion>
+  <Accordion title="Das Dokument ist gar kein Kontoauszug">
+    Über **Weitere Aktionen** ordnest du das Dokument einer anderen Dokumentart zu, zum Beispiel als Eingangsrechnung, oder schließt es mit **Nicht verwenden** aus. Sind Umsätze daraus schon an DATEV übermittelt, geht das nicht mehr.
+  </Accordion>
+</AccordionGroup>
 
 <Warning>
-  Ein unvollständig erkannter Auszug führt beim Matching zu Zahlungen ohne Beleg, die dann auf die [durchlaufenden Posten](/bank/durchlaufende-posten) laufen. Du hast dann später eine Liste, die du eigentlich nicht bräuchtest — mit hoher Wahrscheinlichkeit sind das gar keine „fehlenden Belege", sondern nicht erkannte Zeilen aus dem Auszug. Warnsymbole vor dem Matching gründlich abarbeiten.
+  Arbeite die Hinweise ab, bevor du Transaktionen freigibst. Ein unvollständig gelesener Auszug erzeugt Umsätze ohne Beleg, die auf den [durchlaufenden Posten](/bank/durchlaufende-posten) landen.
 </Warning>
 
+Alle Importe eines Mandanten siehst du auch unter **Finanzkonten**. Hat ein Import einen offenen Hinweis, zeigt die Seitenleiste neben **Finanzkonten** ein Warnsymbol.
+
 <Columns cols={2}>
-  <Card title="Matching" icon="link" href="/bank/matching">
-    Der nächste Schritt, wenn der Import steht.
+  <Card title="Transaktionen prüfen und freigeben" icon="list-check" href="/bank/transaktionen-freigeben">
+    Der nächste Schritt nach dem Import.
   </Card>
 
   <Card title="Finanzkonten anlegen" icon="plus" href="/bank/finanzkonten-anlegen">
-    Voraussetzung für die automatische Zuordnung.
+    Voraussetzung für Import und Buchungsvorschläge.
   </Card>
 </Columns>

@@ -62,6 +62,7 @@
           "bank/welche-konten-wo",
           "bank/finanzkonten-anlegen",
           "bank/umsaetze-importieren",
+          "bank/transaktionen-freigeben",
           "bank/matching",
           "bank/durchlaufende-posten"
         ],
