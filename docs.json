@@ -65,8 +65,7 @@
           "bank/transaktionen-freigeben",
           "bank/matching",
           "bank/durchlaufende-posten"
-        ],
-        "hidden": true
+        ]
       },
       {
         "group": "Cowork",
