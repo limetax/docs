@@ -16,7 +16,13 @@ Gehe in der Seitenleiste zu **Buchhaltung → 2 Eingangsrechnung**. Oben stehen 
 
 Die Rechnungen sind nach **Kreditor** gruppiert. Im Gruppenkopf stehen Kreditorenname, Kreditorenkonto, Anzahl der Belege und die Summe, etwa `Framer B.V. · 70012 · 3 Belege · 101,15 €`. Bereits übertragene Gruppen starten zugeklappt. Über **Alle einklappen** oben rechts räumst du die ganze Liste zusammen.
 
-Pro Zeile siehst du Betrag, Buchungszeilen, Belegfeld 1, Belegdatum, Leistungsdatum und **KI-Hinweise**. Die Buchungszeilen stehen als Badge `4964 · BU 401`. Ein `+1` daneben heißt: es gibt weitere Zeilen. Fahr mit der Maus über das Badge, dann siehst du alle Zeilen mit Konto, BU-Schlüssel, Betrag und Leistungsdatum, ohne den Beleg zu öffnen.
+Pro Zeile siehst du Betrag, Buchungszeilen, Belegfeld 1, Belegdatum, Leistungsdatum, Eingangsdatum und **KI-Hinweise**. Die Buchungszeilen stehen als Badge `4964 · BU 401`. Ein `+1` daneben heißt: es gibt weitere Zeilen. Fahr mit der Maus über das Badge, dann siehst du alle Zeilen mit Konto, BU-Schlüssel, Betrag und Leistungsdatum, ohne den Beleg zu öffnen.
+
+Das **Eingangsdatum** zeigt, wann der Beleg in Limetax angekommen ist. Du kannst die Liste darüber sortieren, etwa um die zuletzt eingegangenen Belege zuerst zu prüfen. Bei Belegen aus dem DUO-Import und bei eigenen Uploads ist das der Zeitpunkt des Abrufs bzw. Uploads in Limetax, nicht das Datum, an dem der Mandant den Beleg in DATEV Unternehmen online (DUO) hochgeladen hat. Die Spalte gibt es auch in der Liste der [Ausgangsrechnungen](/rechnungen/ausgangsrechnungen).
+
+{/* TODO Screenshot: Eingangsrechnungsliste (Buchhaltung → 2 Eingangsrechnung) mit aufgeklappter Kreditorengruppe, die Spalte Eingangsdatum neben Leistungsdatum sichtbar -> images/rechnungen/eingangsrechnungen-eingangsdatum.png */}
+
+{/* TODO Lora: Bei Mandanten mit DUO-Import (NEXT) ist das Eingangsdatum laut Code der Zeitpunkt des Abrufs durch Limetax, weil DATEV kein Upload-Datum liefert. Stimmt die Formulierung für alle DUO-Wege (auch Belegbilder-Weg)? */}
 
 Die Spalte **KI-Hinweise** zeigt bis zu zwei Tags, warum die KI den Beleg nicht allein durchgewunken hat, etwa **Ohne Historie** oder **Abweichung Vorkontierung**. Ein `+2` daneben heißt: es gibt weitere Hinweise. Fahr mit der Maus darüber, dann siehst du alle. Die Farbe sagt, wie dringend es ist:
 
