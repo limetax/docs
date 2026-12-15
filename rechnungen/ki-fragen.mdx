@@ -24,6 +24,42 @@ description: "Wie du die Assistenz direkt am offenen Beleg einsetzt, worin sie s
   ![Belegansicht mit geöffnetem Ava-Chat rechts, oben der verknüpfte Beleg Rechnung · Release-Test Schulungen GmbH](/images/rechnungen/ki-fragen-chat.png "Belegansicht mit geöffnetem Ava-Chat rechts, oben der verknüpfte Beleg Rechnung · Release-Test Schulungen GmbH")
 </Frame>
 
+## Eine Änderung für mehrere Rechnungen übernehmen
+
+Ava ändert in der Tabelle **Eingangsrechnungen** oder **Ausgangsrechnungen** ein Feld bei mehreren Belegen mit einer Freigabe. Möglich sind Sachkonto, BU-Schlüssel, KOST 1, KOST 2 und Gegenkonto.
+
+<Steps>
+  <Step title="Tabelle eingrenzen">
+    Öffne **Buchhaltung → Eingangsrechnung** (oder Ausgangsrechnung), wähle den Monat und den Tab und setz bei Bedarf Filter oder Suche. Ava sieht die Belege des Zeitraums unter genau diesen Filtern, höchstens 200 aus dem aktuellen Tab.
+  </Step>
+
+  <Step title="Chat öffnen und Änderung beschreiben">
+    Klicke unten rechts auf das Chat-Symbol. Ein Chip im Chat zeigt, was Ava liest, etwa `Eingangsrechnungen · Offen · 17 Belege im Zeitraum`. Schreib dann zum Beispiel: „Buche bei allen Belegen von diesem Lieferanten von 4980 auf 3400 um und entferne den BU-Schlüssel."
+
+    {/* TODO Screenshot: Tabelle Eingangsrechnungen mit geöffnetem Chat rechts, Kontext-Chip mit Tab und Belegzahl sichtbar -> images/rechnungen/ki-fragen-mehrere-belege-chat.png */}
+  </Step>
+
+  <Step title="Karte prüfen und übernehmen">
+    Ava zeigt eine Karte **Änderung für N Belege im Zeitraum** mit jeder geänderten Zeile vorher und nachher. Mit **Alle N übernehmen** schreibst du alle Änderungen in einem Schritt. **Verwerfen** ändert nichts.
+
+    {/* TODO Screenshot: Karte „Änderung für N Belege im Zeitraum" mit Vorher-nachher-Zeilen und Button „Alle N übernehmen" -> images/rechnungen/ki-fragen-mehrere-belege-karte.png */}
+  </Step>
+</Steps>
+
+<Check>
+  Die Karte zeigt bei jedem Beleg **Übernommen**, und die Tabelle zeigt die neuen Werte.
+</Check>
+
+Was du dabei beachten musst:
+
+- **Aktueller Tab.** Ava arbeitet nur mit dem Tab, den du siehst. Passen auch Belege aus anderen Tabs, fragt sie nach, bevor sie diese einbezieht.
+- **Nur die geänderte Zeile.** Ava schreibt nur Buchungszeilen, die sich ändern. Wechselt eine Zeile Sachkonto oder BU-Schlüssel, entfällt deren Abgrenzung, wie bei der Änderung im Beleg.
+- **Nicht mehr änderbar.** Übertragene Belege ändert Ava nicht. Belege, die nicht änderbar sind oder in der Ansicht fehlten, stehen auf der Karte als **Übersprungen** mit Grund.
+- **Teilweise fehlgeschlagen.** Mit **Übrige übernehmen** versuchst du die fehlgeschlagenen Belege erneut. Die Karte lädt sie dafür neu.
+- **Mandanten-Buchhaltung offen.** Übernehmen kannst du nur, solange die Buchhaltung dieses Mandanten geöffnet ist.
+
+Öffnest du einen Beleg, folgt Ava dir im selben Chat und bezieht sich auf den Beleg, den du gerade siehst.
+
 ## Der Chat ist etwas anderes
 
 Neben **KI fragen** gibt es den [Chat](/chat/mandant-und-kontext). Der kennt den Belegkontext **nicht** — er weiß nicht, welcher Beleg gerade offen ist. Dafür recherchiert er auf Wunsch im Handelsregister, in den Rechtsverlagen, im DATEV DMS und im Internet. Für steuerliche Fachfragen, Dokumente aus der Akte und Mandanten-E-Mails ist der Chat richtig; für „warum wurde das so gebucht" bleibst du hier am Beleg.
