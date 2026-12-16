@@ -24,6 +24,34 @@ description: "Wie du die Assistenz direkt am offenen Beleg einsetzt, worin sie s
   ![Belegansicht mit geöffnetem Ava-Chat rechts, oben der verknüpfte Beleg Rechnung · Release-Test Schulungen GmbH](/images/rechnungen/ki-fragen-chat.png "Belegansicht mit geöffnetem Ava-Chat rechts, oben der verknüpfte Beleg Rechnung · Release-Test Schulungen GmbH")
 </Frame>
 
+## Änderung für mehrere Belege auf einmal
+
+Eine Änderung für viele Eingangsrechnungen bekommst du als **eine** Karte, auch wenn die Buchungszeilen auf verschiedenen Sachkonten liegen. Das gilt zum Beispiel für „Setze BU 401 auf allen offenen Eingangsrechnungen." Die Karte nennt die Regel (etwa **BU 401** für **Alle Zeilen**) und listet die betroffenen Belege.
+
+<Steps>
+  <Step title="Änderung anweisen">
+    Öffne in **Buchhaltung → 2 Eingangsrechnung** den Chat und formuliere die Änderung für die gewünschten Belege.
+  </Step>
+
+  <Step title="Belege herausnehmen">
+    Gehört ein Beleg nicht dazu, klicke an seiner Zeile auf **Beleg herausnehmen**. Er steht dann als **Wird nicht übernommen.** in der Karte. Mit **Beleg wieder aufnehmen** holst du ihn zurück. Der Button zeigt die aktuelle Zahl, etwa **Alle 3 übernehmen**.
+
+    {/* TODO Screenshot: Änderungskarte mit mehreren Belegen über verschiedene Sachkonten, ein Beleg herausgenommen, Button „Alle 2 übernehmen“ -> images/rechnungen/ki-aenderungskarte-beleg-herausnehmen.png */}
+  </Step>
+
+  <Step title="Übernehmen">
+    Klicke auf **Alle N übernehmen**. Ava ändert nur die Belege, die in der Karte geblieben sind. Übernommene Belege zeigen **Übernommen** und lassen sich nicht mehr herausnehmen. Schlägt bei einzelnen Belegen etwas fehl, übernimmt **Übrige übernehmen** nur die Belege, die du in der Karte gelassen hast.
+  </Step>
+</Steps>
+
+Was die Karte nicht ändert, steht unter **Übersprungen** mit Grund, etwa „keine passende Zeile" oder „nicht mehr änderbar (Status …)". Zeilen auf Automatikkonten behalten ihren BU, weil DATEV dort die Steuer selbst bucht. Die Karte weist darauf hin.
+
+<Check>
+  Die Karte zeigt **Übernommen**, und die geänderten Belege tragen den neuen Wert in den Buchungszeilen.
+</Check>
+
+{/* TODO Lora: Herausgenommene Belege sind laut PR nur lokaler Kartenzustand und nach dem Neuladen der Seite wieder in der Karte. Ticket-Kommentare sagen, dass die Karte beim erneuten Öffnen des Chats neu berechnet wird. Bitte bestätigen, ob das so im Helpcenter stehen soll. */}
+
 ## Der Chat ist etwas anderes
 
 Neben **KI fragen** gibt es den [Chat](/chat/mandant-und-kontext). Der kennt den Belegkontext **nicht** — er weiß nicht, welcher Beleg gerade offen ist. Dafür recherchiert er auf Wunsch im Handelsregister, in den Rechtsverlagen, im DATEV DMS und im Internet. Für steuerliche Fachfragen, Dokumente aus der Akte und Mandanten-E-Mails ist der Chat richtig; für „warum wurde das so gebucht" bleibst du hier am Beleg.
