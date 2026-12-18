@@ -1,0 +1,73 @@
+---
+title: "Excel-Datei im Chat weiterbearbeiten: dieselbe Datei oder neue Datei"
+sidebarTitle: "Excel-Datei weiterbearbeiten"
+description: "So entscheidest du, ob Ava eine Excel-Datei im Chat überschreibt oder jede Änderung als neue Datei anlegt."
+---
+
+Ava fragt dich vor der ersten Änderung an einer Datei, die sie in diesem Chat erstellt oder geändert hat, ob sie **dieselbe Datei** überschreiben oder eine **neue Datei** anlegen soll. So sammeln sich bei mehreren Änderungsrunden nicht viele fast gleiche Kopien im Chat.
+
+## Voraussetzungen
+
+- Eine Excel-Datei im Chat, die Ava mit dir erstellt oder schon einmal geändert hat.
+- Der Chat ist offen. Deine Antwort gilt für diese Datei im ganzen Chat.
+
+## Änderung in derselben Datei durchführen
+
+<Steps>
+  <Step title="Änderung beschreiben">
+    Schreib im Chat, was Ava an der Datei ändern soll, zum Beispiel: „Trag in D13 den korrigierten Betrag ein."
+  </Step>
+
+  <Step title="Auswahl treffen">
+    Ava fragt mit dem Dateinamen in der Frage, ob sie dieselbe Datei überschreiben oder eine neue anlegen soll. Wähle **dieselbe Datei**, wenn der Chat nur eine aktuelle Fassung behalten soll.
+
+    {/* TODO Lora: Wortlaut der beiden Antwortoptionen in der Rückfrage prüfen und hier fett einsetzen */}
+    {/* TODO Screenshot: Rückfrage von Ava mit Dateiname und den beiden Optionen dieselbe Datei / neue Datei -> images/chat/excel-datei-rueckfrage.png */}
+  </Step>
+
+  <Step title="Ergebnis öffnen">
+    Ava speichert die Änderung. Bei **dieselbe Datei** behält die Datei ihren Namen, es entsteht keine zweite Datei. Das Ergebnis öffnest du über die Datei unter der letzten Antwort, die sie geändert hat. Ist die Vorschau gerade offen, aktualisiert sie sich.
+  </Step>
+</Steps>
+
+<Check>
+  Der Chat zeigt weiter nur eine Datei mit unverändertem Namen, und die Vorschau enthält deine Änderung.
+</Check>
+
+## Wann Ava eine neue Datei anlegt
+
+<AccordionGroup>
+  <Accordion title="Hochgeladene und abgerufene Dateien">
+    Eine Datei, die du hochgeladen oder aus dem DMS oder aus einer E-Mail geholt hast, überschreibt Ava nie. Die erste Änderung ergibt immer eine neue Datei, das Original bleibt unverändert. Ava fragt dafür nicht. Weitere Änderungen laufen dann an der neuen Datei.
+  </Accordion>
+
+  <Accordion title="Abgelegte Dateien und Ablagevorschläge">
+    Eine Datei, die schon im Arbeitsordner liegt oder in einem offenen Ablagevorschlag steht, bleibt unverändert. Die Änderung wird eine neue Datei, die du weiter bearbeiten kannst.
+  </Accordion>
+
+  <Accordion title="Du wählst neue Datei">
+    Wählst du **neue Datei**, legt Ava auch bei jeder späteren Änderung dieser Datei und ihrer Kopien eine neue Datei an, ohne erneut zu fragen. Innerhalb einer Antwort entsteht nur eine neue Datei, die weiteren Änderungen der Antwort gehen in diese.
+  </Accordion>
+
+  <Accordion title="Du beantwortest die Frage nicht">
+    Überspringst du die Frage, gilt **neue Datei**.
+  </Accordion>
+
+  <Accordion title="Zwei Änderungen gleichzeitig">
+    Ändert eine zweite Änderung dieselbe Datei im selben Moment, speichert Ava die später fertige nicht und meldet das. Lass sie die Datei dann erneut lesen und die Änderung wiederholen.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Ava ändert nur den Inhalt der Datei. Die Vorschau rechts ist schreibgeschützt, Änderungen von Hand machst du in Excel.
+</Note>
+
+<Columns cols={2}>
+  <Card title="Arbeitsordner" icon="folder-open" href="/chat/arbeitsordner">
+    Dateien in DMS, Vorgangsmappe oder Dateiablage legen.
+  </Card>
+
+  <Card title="DATEVconnect" icon="table" href="/chat/datev-connect">
+    Buchhaltungsdaten abfragen und als Excel ablegen.
+  </Card>
+</Columns>
