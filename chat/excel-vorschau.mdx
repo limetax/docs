@@ -1,0 +1,76 @@
+---
+title: "Excel-Vorschau im Chat lesen: Zelle, Formel und Tabellenblatt finden"
+sidebarTitle: "Excel-Vorschau lesen"
+description: "So findest du in der Excel-Vorschau die Zelle, die Ava nennt, und liest ihre Formel und ihren Wert."
+---
+
+Die Excel-Vorschau im Chat zeigt eine Datei wie Excel: mit Spaltenbuchstaben, Zeilennummern, Bearbeitungsleiste und Tabellenblättern. Nennt Ava „Ich habe D13 geändert", findest du D13 direkt in der Vorschau. Die Vorschau ist schreibgeschützt.
+
+## Voraussetzungen
+
+Eine Excel-Datei (`.xlsx`) im Chat, hochgeladen oder von Ava erstellt. Ältere `.xls`-Dateien zeigt die Vorschau nicht an.
+
+## Zelle, Formel und Wert prüfen
+
+<Steps>
+  <Step title="Datei öffnen">
+    Klicke im Chat auf die Excel-Datei. Sie öffnet sich rechts in der Seitenansicht.
+
+    {/* TODO Screenshot: Excel-Vorschau rechts mit Spaltenbuchstaben, Zeilennummern, Bearbeitungsleiste und Tabellenblatt-Reitern -> images/chat/excel-vorschau-uebersicht.png */}
+  </Step>
+
+  <Step title="Zelle ansteuern">
+    Suche die Zelle über Spaltenbuchstabe und Zeilennummer. Die Beschriftungen bleiben beim Scrollen in beide Richtungen stehen. Klicke die Zelle an, oder bewege die Auswahl mit den Pfeiltasten. Die Pfeiltasten laufen auch über verbundene Zellen und leere Zeilen hinweg.
+  </Step>
+
+  <Step title="Formel und Wert lesen">
+    Die **Bearbeitungsleiste** über dem Raster zeigt die **Zelle** (Adresse), den **Zellinhalt** mit der Formel, so wie sie in der Datei steht, und den Wert. Formeln stehen in der englischen Schreibweise der Datei, zum Beispiel `SUM`.
+  </Step>
+
+  <Step title="Tabellenblatt wechseln">
+    Wechsle über die Reiter unter **Tabellenblätter** zwischen den Blättern. Blätter, die in Excel ausgeblendet sind, bleiben auch in der Vorschau ausgeblendet.
+  </Step>
+</Steps>
+
+<Check>
+  Die Adresse in der Bearbeitungsleiste entspricht der Zelle, die Ava genannt hat, und Formel und Wert passen zu ihrer Aussage.
+</Check>
+
+## Was die Vorschau aus der Datei übernimmt
+
+Die Vorschau folgt der Formatierung, die in der Datei gespeichert ist:
+
+- Rahmen und Schriftarten, Zeilenhöhen und Spaltenbreiten,
+- Füllfarben, Textfarben, Fettdruck und Ausrichtung,
+- fixierte Zeilen und Spalten (Fenster fixieren),
+- Text, der in leere Nachbarzellen hineinläuft,
+- Zellnotizen: Eine Markierung zeigt sie an, die Notiz erscheint beim Darüberfahren.
+
+Wo die Datei keine Rahmen hat, zeigt die Vorschau helle Gitternetzlinien. Zeilen und Spalten, die in Excel ausgeblendet sind, sind auch in der Vorschau ausgeblendet. Die Zeilennummern bleiben die echten, sie springen also über ausgeblendete Zeilen.
+
+## Grenzen
+
+<AccordionGroup>
+  <Accordion title="Nichts ändern in der Vorschau">
+    Du kannst in der Vorschau keine Zelle bearbeiten. Lass Ava die Änderung im Chat ausführen oder lade die Datei herunter und öffne sie in Excel.
+  </Accordion>
+
+  <Accordion title="Vorschau endet nach sehr vielen leeren Zeilen">
+    Folgen auf eine gefüllte Zeile mehr als 10.000 leere Zeilen, endet die Vorschau dort. Ein Hinweis nennt die nächste gefüllte Zeile. Öffne die Datei in Excel, um den Rest zu sehen.
+  </Accordion>
+
+  <Accordion title="Abweichungen zu Excel">
+    {/* TODO Lora: Im Ticket TEC-3768 steht offen: Vergleich mit Excel an der echten JA-Arbeitsmappe fehlt noch. Prüfen, ob Abweichungen dokumentiert werden sollen. */}
+    Die Vorschau bildet Excel nach, ersetzt es aber nicht. Prüfe wichtige Auswertungen in der heruntergeladenen Datei.
+  </Accordion>
+</AccordionGroup>
+
+<Columns cols={2}>
+  <Card title="DATEVconnect" icon="table" href="/chat/datev-connect">
+    Buchhaltungsdaten abfragen und als Excel ablegen.
+  </Card>
+
+  <Card title="Arbeitsordner" icon="folder-open" href="/chat/arbeitsordner">
+    Dateien in DMS, Vorgangsmappe oder Dateiablage legen.
+  </Card>
+</Columns>
