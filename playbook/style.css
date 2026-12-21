@@ -43,3 +43,23 @@ table th {
 .dark .prose a:not(.card) {
   color: #fffffe;
 }
+
+/* Callouts neutral statt farbig: Hinweis-Fläche #f4f4f2, Text in Ink */
+.callout {
+  background: var(--lt-hint) !important;
+  border: none !important;
+}
+.callout,
+.callout * {
+  color: var(--lt-ink) !important;
+}
+.callout svg {
+  color: var(--lt-ink-2) !important;
+}
+.dark .callout {
+  background: #26282b !important;
+}
+.dark .callout,
+.dark .callout * {
+  color: #fffffe !important;
+}
