@@ -2,9 +2,13 @@
 
 ## Umgebung
 
-- App: `https://app.limetax.de` (Production).
+- App: `https://ava.limetax.de` (Production).
 - **Nur Testmandant 45000 (Limetax GmbH).** Dort darf alles ausgelöst werden: Belege freigeben, aufteilen, archivieren, Stapel übertragen.
-- Lora meldet sich selbst an, im eingebauten Browser der Claude-App oder in ihrem Chrome. Du gibst keine Zugangsdaten ein. Siehst du eine Anmeldeseite, sag Lora Bescheid und warte.
+- Lora meldet sich selbst an. Nimm **Claude in Chrome**: Dort ist sie meist schon angemeldet. Im eingebauten Browser der Claude-App kommt die Microsoft-Anmeldung nicht an. Du gibst keine Zugangsdaten ein.
+- Siehst du eine Anmeldeseite: In einer Session mit Lora sag Bescheid und warte. Im geplanten Wochenlauf nicht warten, sondern Platzhalter setzen und in der Slack-Übersicht „Anmeldung abgelaufen" nennen.
+- Mandant 45000 findest du unter **Mandanten**, Suche „45000". Die Eingangsrechnungen liegen unter **Buchhaltung → 2 Eingangsrechnung** (Menü „Buchhaltung" erst aufklappen).
+- Neue Funktionen sind oft nur an Belegen sichtbar, die nach dem Release verarbeitet wurden. Gibt es keinen passenden Beleg, lade nichts hoch (hochgeladene Belege gehen an DATEV). Platzhalter lassen und Lora fragen.
+- Die Notiz im Mandanten 45000 und die Chat-Begrüßung enthalten echte Namen: immer wegschneiden.
 
 ## Konventionen
 

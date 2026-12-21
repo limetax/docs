@@ -38,3 +38,29 @@ Quellen: <Linear-Ticket-Links>, <PR-Links in limetax/atlas>
 ```
 
 Keine Kanzleinamen, auch wenn sie im Ticket stehen.
+
+## Sammel-PR der Woche (kleine Änderungen)
+
+Branch `helpcenter/woche-<JJJJ>-kw<NN>`, ein Commit pro Ticket (Commit-Nachricht wie oben).
+
+PR-Titel: `Helpcenter KW <NN>: <n> kleine Änderungen`
+
+```markdown
+## Änderungen
+
+| Seite | Was | Ticket | Screenshot |
+| --- | --- | --- | --- |
+| `<pfad/seite.mdx>` | <halber Satz> | TEC-XXXX | eingesetzt / offen / keiner |
+
+## Offene Screenshots
+
+- [ ] `images/<gruppe>/<datei>.png`: <was zu sehen sein soll>
+
+## Fragen an Lora
+
+- <falls vorhanden>
+
+Releases: <v…> bis <v…>
+```
+
+Große Änderungen bekommen je einen eigenen PR nach der Vorlage oben.
