@@ -92,7 +92,9 @@ Push der Branches, dann PR gegen `main` mit `gh pr create` (Vorlagen in `referen
 
 ### 7. Slack-Übersicht
 
-Am Ende jedes Laufs in #helpcenter (`C0CQD95E87M`) eine kurze Hauptnachricht und die Details als Antwort im Thread, auch wenn nichts zu tun war. Format und Ablauf in `references/slack-vorlage.md`. Keine Direktnachricht.
+Am Ende jedes Laufs in #helpcenter (`C0CQD95E87M`) eine Hauptnachricht und die Details als Antwort im Thread, auch wenn nichts zu tun war. Format und Ablauf in `references/slack-vorlage.md`. Keine Direktnachricht.
+
+Die Hauptnachricht ist eine Liste aus drei Teilen: relevante Änderungen mit Link zum Freigeben im Mintlify-Editor, rausgefilterte Tickets in verständlichen Gruppen, Fragen an Lora mit Kontext. Schreib für einen Menschen, der die Tickets nicht kennt: keine Ticketnummer ohne Beschreibung.
 
 Prüfe vor dem Senden: Alle Kategorien zusammen ergeben die Zahl der Tickets in den Releases.
 
