@@ -1,0 +1,86 @@
+---
+title: "Excel-Dateien im Chat ansehen und von Ava bearbeiten lassen"
+sidebarTitle: "Excel-Dateien im Chat"
+description: "So findest du in der Excel-Vorschau die Zelle, die Ava nennt, und entscheidest, ob Ava dieselbe Datei ändert oder eine neue anlegt."
+---
+
+Die Excel-Vorschau im Chat zeigt eine Datei wie Excel: mit Spaltenbuchstaben, Zeilennummern, Bearbeitungsleiste und Tabellenblättern. Sagt Ava „Ich habe D13 geändert", findest du D13 direkt in der Vorschau. Ändern lässt du die Datei über den Chat. Ava fragt dich dabei, ob sie dieselbe Datei überschreibt oder eine neue anlegt.
+
+## Voraussetzungen
+
+Eine Excel-Datei (`.xlsx`) im Chat, hochgeladen, aus dem DMS oder einer E-Mail geholt oder von Ava erstellt. Ältere `.xls`-Dateien zeigt die Vorschau nicht an.
+
+## Zelle, Formel und Wert prüfen
+
+<Steps>
+  <Step title="Datei öffnen">
+    Klicke im Chat auf die Excel-Datei. Sie öffnet sich rechts in der Vorschau.
+
+    <Frame caption="Die Vorschau zeigt Zellen, Formeln und Tabellenblätter">
+      ![Excel-Vorschau rechts neben dem Chat: Zelle F3 ist markiert, die Bearbeitungsleiste zeigt die Formel =SUM(C3:E3), unten die Tabellenblatt-Reiter Kosten und Notizen](/images/chat/excel-vorschau-uebersicht.png "Excel-Vorschau rechts neben dem Chat: Zelle F3 ist markiert, die Bearbeitungsleiste zeigt die Formel =SUM(C3:E3), unten die Tabellenblatt-Reiter Kosten und Notizen")
+    </Frame>
+  </Step>
+
+  <Step title="Zelle ansteuern">
+    Such die Zelle über Spaltenbuchstabe und Zeilennummer. Die Beschriftungen bleiben beim Scrollen stehen. Klicke die Zelle an oder bewege die Auswahl mit den Pfeiltasten.
+  </Step>
+
+  <Step title="Formel und Wert lesen">
+    Die **Bearbeitungsleiste** über dem Raster zeigt die Adresse der Zelle, die Formel so, wie sie in der Datei steht, und den Wert. Formeln stehen in der englischen Schreibweise der Datei, zum Beispiel `SUM`.
+  </Step>
+
+  <Step title="Tabellenblatt wechseln">
+    Wechsle über die Reiter unter dem Raster zwischen den Tabellenblättern. Blätter, die in Excel ausgeblendet sind, bleiben auch hier ausgeblendet.
+  </Step>
+</Steps>
+
+<Check>
+  Die Adresse in der Bearbeitungsleiste entspricht der Zelle, die Ava genannt hat, und Formel und Wert passen zu ihrer Aussage.
+</Check>
+
+Die Vorschau übernimmt die Formatierung der Datei: Rahmen, Schriftarten, Zeilenhöhen, Spaltenbreiten, Farben, Fettdruck, fixierte Zeilen und Spalten sowie Zellnotizen, die beim Darüberfahren erscheinen. Ausgeblendete Zeilen und Spalten bleiben ausgeblendet. Die Zeilennummern springen deshalb über sie hinweg.
+
+## Ava die Datei ändern lassen
+
+Die Vorschau ist schreibgeschützt. Änderungen beschreibst du im Chat, zum Beispiel: „Trag in D13 den korrigierten Betrag ein."
+
+Hat Ava die Datei in diesem Chat erstellt oder schon einmal geändert, fragt sie vor der ersten weiteren Änderung, ob sie **dieselbe Datei** überschreiben oder eine **neue Datei** anlegen soll. Deine Antwort gilt für diese Datei im ganzen Chat.
+
+- **Dieselbe Datei:** Name bleibt, es entsteht keine Kopie. Eine offene Vorschau aktualisiert sich.
+- **Neue Datei:** Die bisherige Fassung bleibt unverändert. Auch spätere Änderungen landen ohne erneute Frage in neuen Dateien.
+
+Überspringst du die Frage, legt Ava eine neue Datei an.
+
+<Frame caption="Ava fragt, bevor sie eine Datei überschreibt">
+  ![Rückfrage von Ava zum Speichern: Soll ich die Datei Kostenuebersicht.xlsx überschreiben oder die Änderung in einer neuen Datei speichern?, mit den Optionen Dieselbe Datei überschreiben und Neue Datei anlegen und den Buttons Überspringen und Absenden](/images/chat/excel-datei-rueckfrage.png "Rückfrage von Ava zum Speichern: Soll ich die Datei Kostenuebersicht.xlsx überschreiben oder die Änderung in einer neuen Datei speichern?, mit den Optionen Dieselbe Datei überschreiben und Neue Datei anlegen und den Buttons Überspringen und Absenden")
+</Frame>
+
+## Sonderfälle
+
+<AccordionGroup>
+  <Accordion title="Hochgeladene, abgerufene oder abgelegte Dateien">
+    Eine Datei, die du hochgeladen oder aus dem DMS oder einer E-Mail geholt hast, überschreibt Ava nie. Dasselbe gilt für Dateien, die schon im Arbeitsordner liegen oder in einem offenen Ablagevorschlag stehen. Die erste Änderung ergibt immer eine neue Datei, ohne Rückfrage. Weitere Änderungen laufen an dieser neuen Datei.
+  </Accordion>
+
+  <Accordion title="Ava meldet, dass die Änderung nicht gespeichert wurde">
+    Zwei Änderungen haben dieselbe Datei gleichzeitig bearbeitet. Bitte Ava, die Datei erneut zu lesen und die Änderung zu wiederholen.
+  </Accordion>
+
+  <Accordion title="Die Vorschau endet mitten in der Tabelle">
+    Folgen auf eine gefüllte Zeile mehr als 10.000 leere Zeilen, endet die Vorschau dort. Ein Hinweis nennt die nächste gefüllte Zeile. Den Rest siehst du in Excel.
+  </Accordion>
+
+  <Accordion title="Abweichungen zu Excel">
+    Die Vorschau bildet Excel nach, ersetzt es aber nicht. Prüf wichtige Auswertungen in der heruntergeladenen Datei.
+  </Accordion>
+</AccordionGroup>
+
+<Columns cols={2}>
+  <Card title="Arbeitsordner" icon="folder-open" href="/chat/arbeitsordner">
+    Dateien in DMS, Vorgangsmappe oder Dateiablage legen.
+  </Card>
+
+  <Card title="DATEVconnect" icon="table" href="/chat/datev-connect">
+    Buchhaltungsdaten abfragen und als Excel ablegen.
+  </Card>
+</Columns>
