@@ -1,0 +1,45 @@
+/* Limetax Playbook: Feinschliff nach dem Limetax-Designsystem (Stand Dezember 2026).
+   Schwarz als Akzent, runde Ecken, keine Schatten, Blau nur als Verlaufsbild. */
+
+:root {
+  --lt-ink: #2b2b2b;
+  --lt-ink-2: #6a6b68;
+  --lt-line: #e6e6e4;
+  --lt-hint: #f4f4f2;
+}
+
+/* Karten: feiner Rahmen, Radius 10, kein Schatten */
+.card,
+a.card {
+  border: 1px solid var(--lt-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Callouts: Radius 8 */
+.callout {
+  border-radius: 8px !important;
+}
+
+/* Bilder und Frames: Radius 8 */
+.frame,
+.frame img,
+img.hero {
+  border-radius: 8px !important;
+}
+
+/* Tabellen: ruhiger Kopf */
+table th {
+  font-weight: 600;
+  color: var(--lt-ink-2);
+}
+
+/* Links im Fließtext schwarz und unterstrichen */
+.prose a:not(.card) {
+  color: var(--lt-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dark .prose a:not(.card) {
+  color: #fffffe;
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "Limetax Playbook",
+  "description": "Wie die Kanzleien der Limetax Gruppe zusammenarbeiten: Außenauftritt, Wachstum, HR, Compliance und Controlling.",
+  "colors": {
+    "primary": "#2b2b2b",
+    "light": "#e6e6e4",
+    "dark": "#2b2b2b"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#1b1d20"
+    }
+  },
+  "favicon": {
+    "light": "/images/logo_mark_black.png",
+    "dark": "/images/logo_mark_white.png"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "fonts": {
+    "family": "Geist"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start",
+        "icon": "compass",
+        "pages": [
+          "index",
+          "kapitel"
+        ]
+      },
+      {
+        "group": "Social Media",
+        "icon": "linkedin",
+        "pages": [
+          "social-media/ueberblick",
+          "social-media/linkedin-kanzleiseite",
+          "social-media/linkedin-profil",
+          "social-media/beitraege",
+          "social-media/werberecht"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Helpcenter",
+        "href": "https://help.limetax.de"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Zur Limetax App",
+      "href": "https://app.limetax.de"
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view", "claude", "chatgpt"]
+  },
+  "search": {
+    "prompt": "Playbook durchsuchen…"
+  },
+  "footer": {
+    "socials": {
+      "website": "https://www.limetax.de",
+      "linkedin": "https://www.linkedin.com/company/limetax"
+    }
+  },
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "robots": "noindex, nofollow"
+    }
+  }
+}
