@@ -46,11 +46,21 @@ Klick **Stapel übertragen**. Der Stapel geht an DATEV Kanzlei-Rechnungswesen. D
 
 Ab jetzt liegt der Stapel im Kanzlei-Rechnungswesen und wartet auf das Einspielen. Details in [Stapel in DATEV](/export/stapel-in-datev).
 
-<Warning>
-  Übertrage einen Monat nur einmal. Doppelte Übertragung erzeugt doppelte Buchungen im Kanzlei-Rechnungswesen — die dann storniert werden müssen. Wenn du unsicher bist, ob der Stapel angekommen ist, schau in DATEV nach, bevor du erneut überträgst.
-</Warning>
+## Belege, die in DATEV schon gebucht sind
 
-{/* TODO: Verhalten der App bei doppelter Übertragung (blockiert sie, warnt sie oder überträgt sie blindlings?) von Chris bestätigen */}
+Vor dem Übertragen gleicht Limetax jeden Beleg mit den Buchungen ab, die schon in DATEV Kanzlei-Rechnungswesen stehen. Findet die App eine passende Buchung, nimmt sie den Beleg aus dem Stapel und zeigt ihn über der Zusammenfassung an: **Belege sind in DATEV bereits gebucht und werden nicht übertragen**, jeweils mit Stapel, Datum, Belegfeld 1 und Betrag der gefundenen Buchung.
+
+- **In der Kanzlei gebucht** (gleiches Belegfeld 1 und gleicher Betrag oder gleicher Beleglink): Mit **Trotzdem senden** überträgst du den Beleg doch. Die doppelte Buchung korrigierst du dann selbst in DATEV.
+- **Von Ava schon übertragen** (**Ava hat diese Rechnung bereits übertragen**): Der Beleg bleibt immer draußen.
+- Zahlungsbuchungen der Bank mit gleichem Belegfeld 1 und Betrag blockieren keinen Beleg, stornierte Buchungen auch nicht.
+
+Der Abgleich nutzt den Stand, den Limetax zuletzt aus DATEV geholt hat. Er steht als **Stand der DATEV-Buchungen** in der Vorschau. Hast du seitdem in DATEV gebucht, klick vorher auf **Jetzt synchronisieren**.
+
+{/* TODO Screenshot: Stapel-Vorschau mit Stand der DATEV-Buchungen und Button Jetzt synchronisieren, falls vorhanden mit einem blockierten Beleg -> images/export/stapel-bereits-gebucht.png */}
+
+<Warning>
+  Übertrage einen Monat nur einmal. Der Abgleich sieht nur, was beim letzten Synchronisieren schon in DATEV stand. Wenn du unsicher bist, ob ein Stapel angekommen ist, schau in DATEV nach, bevor du erneut überträgst.
+</Warning>
 
 <Columns cols={2}>
   <Card title="Stapel in DATEV" icon="lock" href="/export/stapel-in-datev">
