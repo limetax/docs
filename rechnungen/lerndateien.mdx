@@ -1,0 +1,121 @@
+---
+title: "Lerndateien: feste Kontierung pro Geschäftspartner"
+sidebarTitle: "Lerndateien"
+description: "Wie Ava mit Lerndateien kontiert, was aus der DATEV-Lerndatei übernommen wird und wie du Regeln übernimmst oder entfernst."
+keywords: ["Lerndatei", "Lerndateien", "Kontierungsregel", "Buchungsvorschlag", "Geschäftspartner", "Vorschläge", "Sachkonto"]
+---
+
+Eine Lerndatei-Regel legt fest, auf welches Sachkonto die Rechnungen eines Kreditors oder Debitors gebucht werden. Ava pflegt die Regeln pro Mandant. Du findest sie beim Mandanten in der Seitenleiste unter **Lerndateien**.
+
+## So kontiert Ava mit einer Regel
+
+Kommt eine neue Rechnung, sucht Ava eine aktive Regel für den Geschäftspartner. Bei Eingangsrechnungen nur unter den Kreditoren-Regeln, bei Ausgangsrechnungen nur unter den Debitoren-Regeln.
+
+1. Zuerst über die **Kreditoren- bzw. Debitorennummer**.
+2. Gibt es dazu keine Regel, über den **Namen**. Groß- und Kleinschreibung spielen keine Rolle. Namen aus der DATEV-Lerndatei dürfen `*` als Platzhalter enthalten, zum Beispiel `*Remondis*`.
+
+Greift eine Regel, gilt:
+
+- **Sachkonto**: Ava bucht auf das Sachkonto der Regel, nicht auf das eigene.
+- **BU-Schlüssel**: Ava behält den BU-Schlüssel, der zum Steuersatz der Rechnung passt. Der BU-Schlüssel der Regel wird nur genommen, wenn Ava selbst keinen gefunden hat.
+- **Splitbuchungen**: Verteilt Ava die Rechnung auf mehrere Sachkonten, bleibt die Regel außen vor.
+- **Prüfung**: Das Sachkonto gilt als sicher. Die Rechnung wird also nicht mehr wegen eines unsicheren Sachkontos zurückgehalten. Alle anderen Prüfungen bleiben, etwa fehlende Pflichtangaben oder ein unklarer Empfänger.
+
+Die Regel wirkt auf Rechnungen, die Ava ab diesem Zeitpunkt kontiert. Bereits kontierte Rechnungen ändert sie nicht.
+
+{/* TODO Lora: Mit Johan bestätigen, dass das Kontieren nach Regeln (Schalter bookkeeping-posting-rules-engine) für alle Kanzleien aktiv ist, die die Lerndateien sehen. */}
+
+## Was Ava aus der DATEV-Lerndatei übernimmt
+
+Beim ersten Öffnen der Lerndateien liest Ava die Lerndatei des Mandanten aus DATEV Kanzlei-Rechnungswesen, für das laufende Wirtschaftsjahr.
+
+| Aus DATEV | In Ava |
+| --- | --- |
+| Lerndatei Rechnungseingang | Regeln für Kreditoren |
+| Lerndatei Rechnungsausgang | Regeln für Debitoren |
+| Name als Zuordnungskriterium | Geschäftspartner |
+| Personenkonto des Buchungsvorschlags | Kreditoren- bzw. Debitorennummer |
+| Sachkonto des Buchungsvorschlags | Sachkonto |
+| BU-Schlüssel des Buchungsvorschlags | BU-Schlüssel |
+
+Nicht übernommen werden:
+
+- Einträge ohne Namen oder ohne Sachkonto.
+- Der Steuersatz als Zuordnungskriterium.
+- Weitere Buchungsvorschläge eines Eintrags. Ava nimmt nur den ersten.
+- Doppelte Namen. Ava nimmt den ersten Eintrag.
+
+Das Kennzeichen **Unsicher** aus DATEV berücksichtigt Ava nicht. Auch solche Einträge werden zu aktiven Regeln.
+
+{/* TODO Lora: Sobald atlas PR #3632 (TEC-3578) released ist, ändern: Einträge mit Kennzeichen Unsicher und Einträge mit mehreren Buchungsvorschlägen (Aufteilung) übernimmt Ava nicht. Den Satz oben zu „nur den ersten“ und den Absatz zu Unsicher dann ersetzen. */}
+
+Die Übernahme passiert **einmal pro Mandant**. Ist DATEV beim ersten Öffnen nicht erreichbar, holt Ava sie beim nächsten Öffnen nach.
+
+<Warning>
+  **Beachte!** Danach gibt es keinen Abgleich mehr. Änderungen an der Lerndatei in DATEV kommen nicht in Ava an, und Regeln aus Ava gehen nicht nach DATEV.
+</Warning>
+
+## Wie Vorschläge entstehen
+
+Ava wertet jede Nacht die aus DATEV synchronisierten Buchungen des laufenden und des vorigen Wirtschaftsjahres aus. Für einen Geschäftspartner gibt es einen Vorschlag, wenn
+
+- er mindestens **zwei Buchungen** hat,
+- davon mindestens **90 %** auf demselben Sachkonto liegen,
+- er kein Sammelkonto ist (etwa 70000 oder Namen wie „Diverse“, „Sammel“, „CPD“),
+- es für ihn noch keine aktive Regel gibt.
+
+Als BU-Schlüssel schlägt Ava den vor, der auf diesem Sachkonto am häufigsten gebucht wurde. Die Spalte **Treffer** zeigt das Verhältnis, zum Beispiel `8/8`: acht von acht Buchungen auf diesem Sachkonto.
+
+## Regeln übernehmen und entfernen
+
+<Steps>
+  <Step title="Lerndateien öffnen">
+    Öffne den Mandanten und klicke in der Seitenleiste auf **Lerndateien**. Oben stehen die aktiven Regeln, darunter die Vorschläge.
+
+    <Frame caption="Aktive Regeln und Vorschläge">
+      ![Lerndateien eines Mandanten mit einer aktiven Regel mit Herkunft Vorschlag und darunter vier Vorschlägen mit Konto, BU, Treffer und dem Button Übernehmen](/images/rechnungen/lerndateien-aktiv.png "Lerndateien eines Mandanten mit einer aktiven Regel mit Herkunft Vorschlag und darunter vier Vorschlägen mit Konto, BU, Treffer und dem Button Übernehmen")
+    </Frame>
+  </Step>
+  <Step title="Vorschlag prüfen">
+    Klicke auf die Zahl unter **Treffer**. Ava zeigt die letzten fünf Buchungen dieses Geschäftspartners in DATEV mit Datum, Beleg, Buchungstext, Betrag und Sachkonto.
+
+    <Frame caption="Letzte Buchungen eines Geschäftspartners">
+      ![Liste Letzte Buchungen dieses Partners in DATEV mit fünf Buchungen, alle auf demselben Sachkonto](/images/rechnungen/lerndateien-letzte-buchungen.png "Liste Letzte Buchungen dieses Partners in DATEV mit fünf Buchungen, alle auf demselben Sachkonto")
+    </Frame>
+  </Step>
+  <Step title="Übernehmen">
+    Klicke beim Vorschlag auf **Übernehmen**, oder auf **Alle übernehmen**, wenn alle Vorschläge passen. Die Regel steht danach unter **Aktiv** mit der Herkunft **Vorschlag**. Regeln aus DATEV tragen die Herkunft **DATEV**.
+
+    <Frame caption="Vorschläge übernehmen">
+      ![Bereich Vorschläge mit fünf Geschäftspartnern, jeweils Konto, BU, Treffer und dem Button Übernehmen, oben rechts Alle übernehmen](/images/rechnungen/lerndateien-vorschlaege.png "Bereich Vorschläge mit fünf Geschäftspartnern, jeweils Konto, BU, Treffer und dem Button Übernehmen, oben rechts Alle übernehmen")
+    </Frame>
+  </Step>
+</Steps>
+
+Passt eine Regel nicht mehr, klicke bei ihr auf **Entfernen**. Ava kontiert diesen Geschäftspartner dann wieder selbst. Erfüllt er die Bedingungen oben, erscheint er wieder unter **Vorschläge**.
+
+<AccordionGroup>
+  <Accordion title="Woher kommen die Einträge?">
+    Die Spalte **Herkunft** sagt es. **DATEV** heißt: aus der Lerndatei in DATEV kopiert, beim ersten Öffnen. **Vorschlag** heißt: aus den bisherigen Buchungen des Mandanten abgeleitet und von jemandem in der Kanzlei übernommen. Über die Zahl unter **Treffer** siehst du die Buchungen, auf denen ein Vorschlag beruht, mit Buchungstext und Sachkonto.
+  </Accordion>
+
+  <Accordion title="Wo lösche ich einen Eintrag, in DATEV oder in Ava?">
+    In Ava, über **Entfernen** bei der Regel. Ava liest die DATEV-Lerndatei nur einmal. Löschst du danach einen Eintrag in DATEV, bleibt die Regel in Ava aktiv.
+  </Accordion>
+
+  <Accordion title="In DATEV war ein Eintrag als Unsicher gekennzeichnet">
+    Ava hat ihn trotzdem als aktive Regel übernommen, etwa wenn die Rechnung früher von Hand aufgeteilt oder der Buchungstext angepasst wurde. Brauchst du die Regel nicht, nimm sie in Ava über **Entfernen** heraus.
+  </Accordion>
+
+  <Accordion title="„Lerndateien konnten nicht geladen werden“ oder „DATEV-Lerndatei gerade nicht erreichbar“">
+    DATEV war nicht erreichbar. Lade die Seite später neu. Die Übernahme aus DATEV holt Ava dann nach.
+  </Accordion>
+
+  <Accordion title="„Buchungen noch nicht synchronisiert“">
+    Für den Mandanten liegen noch keine Buchungen aus DATEV vor. Vorschläge erscheinen nach der ersten Synchronisation.
+  </Accordion>
+
+  <Accordion title="Ein Lieferant bekommt keinen Vorschlag">
+    Er hat weniger als zwei Buchungen, die Buchungen verteilen sich auf mehrere Sachkonten, er läuft über ein Sammelkonto oder es gibt schon eine Regel für ihn. Läuft er über das Sammelkonto, leg zuerst einen eigenen Kreditor an, siehe [Kreditor in DATEV anlegen](/rechnungen/kreditor-anlegen).
+  </Accordion>
+</AccordionGroup>
