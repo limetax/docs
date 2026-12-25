@@ -45,6 +45,12 @@ Der Button startet noch keinen Abruf, sondern öffnet die Auswahl **Weitere Bele
 
 Nach **Jetzt aus DUO importieren** startet Limetax die DATEV-Sitzung selbst — du brauchst dafür weder QR-Code noch SmartLogin-App. Die Seite meldet erst _DATEV-Sitzung wird gestartet_, dann _Belege werden aus DATEV abgerufen_. Das dauert ein bis zwei Minuten, und du kannst die Seite in der Zeit verlassen.
 
+Hat der Mandant einen Kontenrahmen außer SKR03 oder SKR04, etwa SKR42, startet der Import nicht. Statt _DATEV-Sitzung wird gestartet_ steht auf der Seite _SKR42 wird nicht unterstützt_, dazu der Hinweis, dass der Belegimport aus DATEV Unternehmen online nur für Mandanten mit SKR03 oder SKR04 verfügbar ist. Die Seite zeigt keine Ladeanzeige und keinen Button zum Wiederholen.
+
+{/* TODO Screenshot: Seite Belegimport eines Mandanten mit nicht unterstütztem Kontenrahmen, Meldung „<Kontenrahmen> wird nicht unterstützt“ mit Hinweistext -> images/belege/duo-import-kontenrahmen-nicht-unterstuetzt.png */}
+
+{/* TODO Lora: Im Testmandanten 45000 gibt es vermutlich keinen Mandanten mit SKR42. Gibt es einen anderen Testmandanten dafür? */}
+
 Danach landest du auf **Import prüfen**: Limetax entpackt das Belegpaket aus DUO und listet die Dokumente mit Dokumentart, DATEV-Belegtyp, Status und Quelle. Belege, denen etwas fehlt, stehen unter **Aktion erforderlich** — bei Banktransaktionen typischerweise mit _Zuordnung bestätigen_. Erst wenn du die abgearbeitet hast, laufen sie weiter in die Belegliste.
 
 <Frame caption="Importierte Belege prüfen, bevor sie in die Belegliste laufen">
